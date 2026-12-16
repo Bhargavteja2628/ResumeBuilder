@@ -26,7 +26,7 @@ No build step and no backend — it's a static front-end site.
 
 ## 🚀 How to run it
 
-Open `login.html` in your browser to start, then open `resume.html` to build a resume.
+Open `index.html` in your browser to start, then open `resume.html` to build a resume.
 
 Or serve the folder locally:
 
@@ -34,11 +34,11 @@ Or serve the folder locally:
 python3 -m http.server 8000
 ```
 
-Then open http://localhost:8000/login.html in your browser.
+Then open http://localhost:8000/index.html in your browser.
 
 ## 📁 Files
 
-- `login.html` / `login.css` / `login.js` — login and register pages
+- `index.html` / `login.css` / `login.js` — login and register pages
 - `resume.html` / `resume.css` / `resume.js` — the resume form, preview, and PDF download
 - `README.md` — this file
 
