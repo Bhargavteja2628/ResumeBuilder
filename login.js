@@ -76,7 +76,7 @@ document.getElementById('loginForm').addEventListener('submit', function(event) 
 
     if (users[email] && users[email] === password) {
         document.getElementById('loginMessage').innerText = 'Login successful!';
-        setTimeout(() => window.location.href = 'resume_builder.html', 2000);
+        setTimeout(() => window.location.href = 'resume.html', 2000);
     } else {
         document.getElementById('loginMessage').innerText = 'Incorrect email or password.';
     }
