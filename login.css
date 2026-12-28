@@ -116,3 +116,10 @@ html[data-theme="dark"] .appearance-switch button:hover{background:rgba(255,255,
 html[data-theme="dark"] .topbar{background:linear-gradient(180deg,rgba(16,58,47,.36),rgba(4,24,19,.24))}
 html[data-theme="dark"] .appearance-switch{background:rgba(255,255,255,.06)}
 html[data-theme="dark"] .appearance-switch button:hover{background:rgba(255,255,255,.12)}
+/* ===== Top bar: transparent, only a little blur ===== */
+.topbar{background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,250,242,.12));-webkit-backdrop-filter:blur(7px) saturate(140%);backdrop-filter:blur(7px) saturate(140%);border:1px solid rgba(255,255,255,.35);box-shadow:0 8px 24px rgba(4,56,42,.07),inset 0 1px 0 rgba(255,255,255,.5)}
+.appearance-switch{background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(7px) saturate(140%);backdrop-filter:blur(7px) saturate(140%)}
+.appearance-switch button:hover{background:rgba(255,255,255,.28)}
+html[data-theme="dark"] .topbar{background:linear-gradient(180deg,rgba(16,58,47,.18),rgba(4,24,19,.14));border-color:rgba(167,243,208,.16);box-shadow:0 8px 24px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.1)}
+html[data-theme="dark"] .appearance-switch{background:rgba(255,255,255,.05);-webkit-backdrop-filter:blur(7px) saturate(140%);backdrop-filter:blur(7px) saturate(140%)}
+html[data-theme="dark"] .appearance-switch button:hover{background:rgba(255,255,255,.1)}
