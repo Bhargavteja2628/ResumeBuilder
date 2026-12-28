@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ResumeBuilder — Build your resume</title>
 <meta name="description" content="Build a single-column ATS-friendly resume with live preview, standard headings, job-description keyword check, bullet helper and clean text PDF download.">
-<link rel="stylesheet" href="resume.css"></head>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="resume.css"></head>
 <body>
 <header class="topbar"><div class="topbar-in"><div class="logo">Resume<span>Builder</span></div>
 <div class="top-actions"><button type="button" class="btn-ghost" onclick="generateResume();document.getElementById('preview-frame').scrollIntoView({behavior:'smooth',block:'start'})">Preview</button>
@@ -10,7 +10,7 @@
 <main class="layout">
 <section class="frame frame-data" aria-label="Enter your data">
 <div class="frame-head frame-head-data"><span class="frame-icon">✎</span><div><h2>Enter your data</h2><p>Fill your details in this frame</p></div></div>
-<div class="hero"><h1>Build your resume</h1><p>Fill the sections on the left. Your resume updates live on the right — pick from 5 different layouts — ATS single-column by default.</p><button type="button" class="btn-coral" onclick="loadSampleResume()">Load sample resume</button></div>
+<div class="hero"><div class="hero-badge">✦ Premium Resume Studio</div><h1>Build your resume</h1><p>Fill the sections on the left. Your resume updates live on the right — pick from 5 different layouts — ATS single-column by default.</p><button type="button" class="btn-coral" onclick="loadSampleResume()">Load sample resume</button><div class="stats"><div><b>5</b><span>Layouts</span></div><div><b>Live</b><span>Preview</span></div><div><b>ATS</b><span>Keywords</span></div><div><b>PDF</b><span>Clean text</span></div></div></div>
 
 <div class="card"><h2><span class="step">1</span> Personal details</h2>
 <div class="form-group"><label for="name">Full name</label><input id="name" placeholder="Your full name"></div>
