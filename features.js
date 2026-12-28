@@ -42,8 +42,8 @@ set('languages',d.languagesText||(d.languages||[]).join('\n'));set('achievements
 if($('show-languages'))$('show-languages').checked=d.showLanguages!==false;if($('show-achievements'))$('show-achievements').checked=d.showAchievements!==false;if($('show-links'))$('show-links').checked=d.showLinks!==false;
 if($('resume-font')&&d.font)$('resume-font').value=d.font;if($('resume-color')&&d.accent)$('resume-color').value=d.accent;photoData=d.photo||'';
 selectTemplate(d.template||'ATS')}
-let autoTimer=null;
-function autosave(d){clearTimeout(autoTimer);autoTimer=setTimeout(()=>{try{const s=snapshot();if(s.photo&&s.photo.length>900000)s.photo='';localStorage.setItem(autoKey(),JSON.stringify(s));const n=$('autosave-note');if(n)n.textContent='Auto-saved '+new Date().toLocaleTimeString()}catch(e){}},400)}
+let autoTimer=null,suppressAutosave=false;
+function autosave(d){if(suppressAutosave)return;clearTimeout(autoTimer);autoTimer=setTimeout(()=>{try{const s=snapshot();if(s.photo&&s.photo.length>900000)s.photo='';localStorage.setItem(autoKey(),JSON.stringify(s));const n=$('autosave-note');if(n)n.textContent='Auto-saved '+new Date().toLocaleTimeString()}catch(e){}},400)}
 /* 1 saved resumes */
 function getSaved(){try{return JSON.parse(localStorage.getItem(savedKey())||'[]')}catch(e){return[]}}
 function setSaved(a){localStorage.setItem(savedKey(),JSON.stringify(a));renderSaved()}
@@ -54,6 +54,49 @@ window.editSaved=i=>{restore(getSaved()[i].data);window.scrollTo({top:0,behavior
 window.duplicateSaved=i=>{const a=getSaved();const c=JSON.parse(JSON.stringify(a[i]));c.id=Date.now();c.title+=' copy';c.updated=new Date().toISOString();a.unshift(c);setSaved(a)};
 window.deleteSaved=i=>{if(!confirm('Delete this saved resume?'))return;const a=getSaved();a.splice(i,1);setSaved(a)};
 window.newResume=function(){if(!confirm('Start a new blank resume? Auto-save will be cleared.'))return;localStorage.removeItem(autoKey());location.reload()};
+
+/* Clear all data: inline confirm + undo, no alert. Keeps saved resumes/accounts/appearance. */
+const origSkillValues={};['programming-skills','hardware-skills'].forEach(id=>{const el=$(id);origSkillValues[id]=el?[...el.querySelectorAll('input')].map(i=>i.value):[]});
+let clearBackup=null,clearConfirmTimer=null;
+function showClearBox(msg,mode){const box=$('clear-box');if(!box)return;box.hidden=false;$('clear-msg').textContent=msg;
+$('clear-yes').hidden=mode!=='confirm';$('clear-cancel').hidden=mode!=='confirm';$('clear-undo').hidden=mode!=='done'}
+window.askClearData=function(){showClearBox('Clear all data? Form, preview and auto-save will reset. Saved resumes and account stay.','confirm');
+clearTimeout(clearConfirmTimer);clearConfirmTimer=setTimeout(()=>{const b=$('clear-box');if(b)b.hidden=true},8000);const y=$('clear-yes');if(y)y.focus()};
+window.cancelClearData=function(){clearTimeout(clearConfirmTimer);const b=$('clear-box');if(b)b.hidden=true};
+window.confirmClearData=function(){clearTimeout(clearConfirmTimer);
+clearBackup={data:snapshot(),importText:$('import-text')?$('import-text').value:'',shareLink:$('share-link')?$('share-link').value:''};
+suppressAutosave=true;clearTimeout(autoTimer);
+try{localStorage.removeItem(autoKey())}catch(e){}
+document.querySelectorAll('.frame-data input,.frame-data textarea,.frame-data select').forEach(el=>{
+ if(el.type==='checkbox'){el.checked=el.id.startsWith('show-')}
+ else if(el.type==='file'){el.value=''}
+ else if(el.id==='education-type'){el.value='BTech'}
+ else if(el.id==='resume-font'){el.value='Template default'}
+ else if(el.id==='resume-color'){el.value='#0f766e'}
+ else if(el.id==='template-type'){el.value='ATS'}
+ else{el.value=''}});
+['programming-skills','hardware-skills'].forEach(id=>{const el=$(id);if(!el)return;
+ [...el.querySelectorAll('label')].forEach(l=>{const i=l.querySelector('input');if(i&&!origSkillValues[id].includes(i.value))l.remove();else if(i)i.checked=false})});
+educationItems.length=0;projectItems.length=0;renderEducation();
+const pl=$('project-list');if(pl)pl.innerHTML='';
+photoData='';
+['missing-keywords','bullet-warnings'].forEach(id=>{if($(id))$(id).innerHTML=''});
+const st=$('import-status');if(st){st.textContent='';st.className='import-status'}
+const itb=$('import-text-box');if(itb)itb.hidden=true;
+const sb=$('share-box');if(sb)sb.style.display='none';
+document.querySelectorAll('.tpl-card').forEach(c=>{const on=c.dataset.template==='ATS';c.classList.toggle('selected',on);c.setAttribute('aria-checked',on?'true':'false')});
+const out=$('resume-output');if(out)out.innerHTML='<div class="placeholder"><h3>Your resume will appear here</h3><p>Start typing your name in the Enter your data frame.</p></div>';
+window.lastResume=window.collect();
+const n=$('autosave-note');if(n)n.textContent='Data cleared. Auto-save is on.';
+showClearBox('All data cleared. Saved resumes and account are safe.','done');
+setTimeout(()=>{suppressAutosave=false},600);
+const nameEl=$('name');if(nameEl)nameEl.focus()};
+window.undoClearData=function(){if(!clearBackup)return;suppressAutosave=false;
+restore(clearBackup.data);
+if($('import-text'))$('import-text').value=clearBackup.importText||'';
+if(clearBackup.shareLink&&$('share-link')){$('share-link').value=clearBackup.shareLink;const sb=$('share-box');if(sb)sb.style.display='flex'}
+clearBackup=null;const b=$('clear-box');if(b)b.hidden=true;
+const n=$('autosave-note');if(n)n.textContent='Clear undone. Your data is back.'};
 /* 5 share */
 function b64e(s){return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function b64d(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return decodeURIComponent(escape(atob(s)))}
