@@ -10,7 +10,7 @@
 <main class="layout">
 <section class="frame frame-data" aria-label="Enter your data">
 <div class="frame-head frame-head-data"><span class="frame-icon">✎</span><div><h2>Enter your data</h2><p>Fill your details in this frame</p></div></div>
-<div class="hero"><h1>Build your resume</h1><p>Fill the sections on the left. Your resume updates live on the right — clean, single-column and ATS-friendly by default.</p><button type="button" class="btn-coral" onclick="loadSampleResume()">Load sample resume</button></div>
+<div class="hero"><h1>Build your resume</h1><p>Fill the sections on the left. Your resume updates live on the right — pick from 5 different layouts — ATS single-column by default.</p><button type="button" class="btn-coral" onclick="loadSampleResume()">Load sample resume</button></div>
 
 <div class="card"><h2><span class="step">1</span> Personal details</h2>
 <div class="form-group"><label for="name">Full name</label><input id="name" placeholder="Your full name"></div>
@@ -78,13 +78,20 @@
 <div class="card"><h2><span class="step">6</span> Job keyword check</h2>
 <p>Paste a job description. We show keywords missing in your resume — add only skills you truly know. No score, just the missing list.</p>
 <textarea id="job-description" rows="6" placeholder="Paste job description here..."></textarea>
+<button type="button" class="btn-ghost" onclick="loadSampleJD()">Load sample job description</button>
 <button type="button" onclick="checkKeywords()">Find missing keywords</button>
 <div id="missing-keywords"></div></div>
 
 <div class="card"><h2><span class="step">7</span> Template &amp; download</h2>
-<div class="form-group"><label for="template-type">Resume template</label>
-<select id="template-type"><option value="ATS" selected>ATS Simple (Single Column) — Recommended</option>
-<option value="Template1">Template 1 — Violet accent</option><option value="Template2">Template 2 — Coral accent</option></select></div>
+<label>Resume template — pick a layout</label>
+<input type="hidden" id="template-type" value="ATS">
+<div class="tpl-picker" role="radiogroup" aria-label="Resume template">
+<button type="button" class="tpl-card selected" data-template="ATS" role="radio" aria-checked="true" onclick="selectTemplate('ATS')"><span class="thumb"><i class="t-name"></i><i style="width:80%"></i><i class="t-head"></i><i></i><i style="width:90%"></i><i class="t-head"></i><i></i><i style="width:85%"></i></span><b>1. ATS Simple</b><small>Single column, best for ATS</small></button>
+<button type="button" class="tpl-card" data-template="Modern" role="radio" aria-checked="false" onclick="selectTemplate('Modern')"><span class="thumb thumb-modern"><span class="t-side"><i></i><i style="width:75%"></i><i></i><i style="width:65%"></i><i></i></span><span class="t-main"><i class="t-name"></i><i class="t-head"></i><i></i><i style="width:88%"></i><i class="t-head"></i><i></i></span></span><b>2. Modern Sidebar</b><small>Left sidebar skills + contact</small></button>
+<button type="button" class="tpl-card" data-template="Classic" role="radio" aria-checked="false" onclick="selectTemplate('Classic')"><span class="thumb thumb-classic"><i class="t-name"></i><i style="width:70%"></i><i class="t-head"></i><i></i><i style="width:92%"></i><i class="t-head"></i><i></i></span><b>3. Classic</b><small>Centered header, serif font</small></button>
+<button type="button" class="tpl-card" data-template="Minimal" role="radio" aria-checked="false" onclick="selectTemplate('Minimal')"><span class="thumb thumb-minimal"><span class="t-row"><i class="t-name"></i><span class="t-contact"><i></i><i></i><i></i></span></span><i class="t-head"></i><i></i><i style="width:94%"></i><i class="t-head"></i><i></i></span><b>4. Minimal Compact</b><small>Two-column header, tight spacing</small></button>
+<button type="button" class="tpl-card" data-template="Creative" role="radio" aria-checked="false" onclick="selectTemplate('Creative')"><span class="thumb thumb-creative"><span class="t-band"><i class="t-name" style="background:#fff"></i><i style="width:75%"></i></span><span class="t-body"><i class="t-head"></i><i></i><i style="width:90%"></i><i class="t-head"></i><i></i></span></span><b>5. Creative Band</b><small>Color header band on top</small></button>
+</div>
 <button type="button" onclick="generateResume()">Generate resume</button>
 <button type="button" id="download-btn" class="btn-coral" onclick="downloadResume()">Download PDF (clean text)</button></div>
 </section>
