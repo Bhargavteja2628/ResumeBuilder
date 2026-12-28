@@ -76,6 +76,7 @@ document.getElementById('loginForm').addEventListener('submit', function(event) 
 
     if (users[email] && users[email] === password) {
         document.getElementById('loginMessage').innerText = 'Login successful!';
+        try { sessionStorage.setItem('rb-session', email); localStorage.setItem('rb-user', email); } catch (e) {}
         setTimeout(() => window.location.href = 'resume.html', 2000);
     } else {
         document.getElementById('loginMessage').innerText = 'Incorrect email or password.';

@@ -71,3 +71,33 @@ button:hover:after{animation:none!important}
 button{background:linear-gradient(160deg,#0b6b4f,#064e3b);box-shadow:0 12px 28px rgba(6,78,59,.26)}
 button:hover{background:linear-gradient(160deg,#0d7a59,#07503d);transform:translateY(-1px);box-shadow:0 16px 34px rgba(6,78,59,.3)}
 #getOtpBtn{background:#fffdf6;box-shadow:0 8px 20px rgba(146,64,14,.12)}
+
+/* ===== Appearance switch (top bar) ===== */
+.top-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.appearance{display:flex;align-items:center;gap:9px}
+.appearance-label{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#7a8b84}
+.appearance-switch{display:flex;padding:4px;gap:2px;border-radius:999px;background:rgba(255,255,255,.78);border:1px solid rgba(231,201,138,.95);box-shadow:0 8px 22px rgba(6,78,59,.12)}
+.appearance-switch button{width:auto;margin:0;padding:8px 14px;border-radius:999px;background:transparent;color:#41665d;box-shadow:none;font-size:13.5px;font-weight:800}
+.appearance-switch button:hover{background:#ecfdf5;transform:none;box-shadow:none}
+.appearance-switch button.selected{background:linear-gradient(160deg,#0b6b4f,#064e3b);color:#fef9ec;box-shadow:0 8px 18px rgba(6,78,59,.28)}
+@media(max-width:720px){.topbar{flex-wrap:wrap;gap:10px}.badge{display:none}.appearance-label{display:none}.appearance-switch button{padding:8px 11px;font-size:13px}}
+
+/* ===== Dark appearance ===== */
+html[data-theme="dark"] body{color:#e8f3ee;background:radial-gradient(900px 520px at 12% -8%,rgba(52,211,153,.2),transparent 60%),radial-gradient(820px 500px at 92% 0%,rgba(231,201,138,.16),transparent 58%),radial-gradient(700px 600px at 50% 115%,rgba(255,107,87,.12),transparent 60%),linear-gradient(160deg,#04120e,#07231c 48%,#0a1a14)}
+html[data-theme="dark"] .logo{color:#a7f3d0}
+html[data-theme="dark"] .appearance-label{color:#9db8ad}
+html[data-theme="dark"] .appearance-switch{background:rgba(10,42,34,.9);border-color:rgba(231,201,138,.45)}
+html[data-theme="dark"] .appearance-switch button{color:#c7ddd2}
+html[data-theme="dark"] .appearance-switch button:hover{background:rgba(52,211,153,.14)}
+html[data-theme="dark"] .appearance-switch button.selected{background:linear-gradient(160deg,#f0563f,#d9432c);color:#fff7ed}
+html[data-theme="dark"] .hero h1{color:#ecfdf5}
+html[data-theme="dark"] .hero p{color:#a9c4b8}
+html[data-theme="dark"] .hero-badge,html[data-theme="dark"] .chip,html[data-theme="dark"] .stats div{background:rgba(10,42,34,.82);border-color:rgba(231,201,138,.45);color:#c7ddd2}
+html[data-theme="dark"] .stats b{color:#f6ead2}
+html[data-theme="dark"] .stats span{color:#a9c4b8}
+html[data-theme="dark"] .form-container{background:linear-gradient(165deg,rgba(11,51,41,.94),rgba(8,36,29,.9));border-color:rgba(231,201,138,.45);box-shadow:0 34px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06)}
+html[data-theme="dark"] .form h2{color:#ecfdf5}
+html[data-theme="dark"] .form .sub,html[data-theme="dark"] .toggle-form{color:#a9c4b8}
+html[data-theme="dark"] input{background:rgba(4,24,19,.92);border-color:rgba(52,211,153,.35);color:#e8f3ee}
+html[data-theme="dark"] input::placeholder{color:#7d9a8d}
+html[data-theme="dark"] #getOtpBtn{background:rgba(10,42,34,.9);color:#a7f3d0;border-color:rgba(231,201,138,.5)}
