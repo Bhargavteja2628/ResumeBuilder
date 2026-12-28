@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="resume.css"></head>
 <body>
 <header class="topbar"><div class="topbar-in"><div class="logo">Resume<span>Builder</span></div>
-<div class="top-actions"><button type="button" class="btn-ghost" onclick="generateResume()">Preview</button>
+<div class="top-actions"><button type="button" class="btn-ghost" onclick="generateResume();document.getElementById('preview-frame').scrollIntoView({behavior:'smooth',block:'start'})">Preview</button>
 <button type="button" class="btn-coral" onclick="downloadResume()">Download PDF</button></div></div></header>
 <main class="layout">
 <section class="frame frame-data" aria-label="Enter your data">
@@ -89,7 +89,7 @@
 <button type="button" id="download-btn" class="btn-coral" onclick="downloadResume()">Download PDF (clean text)</button></div>
 </section>
 
-<aside class="frame frame-preview preview-wrap" aria-label="Resume preview"><div class="frame-head frame-head-preview"><span class="frame-icon">▤</span><div><h2>Resume preview</h2><p>Your resume updates live in this frame</p></div><span class="live-dot">● LIVE</span></div><div class="preview-head" hidden><h2>Live preview</h2></div>
+<aside id="preview-frame" class="frame frame-preview preview-wrap" aria-label="Resume preview"><div class="preview-head" hidden><h2>Live preview</h2></div>
 <div class="preview-scroll"><div id="resume-output" class="resume-output"><div class="placeholder"><h3>Your resume will appear here</h3><p>Start typing your name in the Enter your data frame.</p></div></div></div></aside>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
