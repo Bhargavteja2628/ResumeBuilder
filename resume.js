@@ -44,8 +44,15 @@ html=`<div class="ats-resume tpl-modern"><aside class="tpl-sidebar">${contactLis
 html=`<div class="ats-resume tpl-classic"><div class="tpl-center-head">${nameHtml}${contactHtml}</div>${summarySec}${skillsSec}${expSec}${projSec}${eduSec}${certSec}</div>`;
 }else if(d.template==='Minimal'){
 html=`<div class="ats-resume tpl-minimal"><div class="tpl-min-head"><div>${nameHtml}</div><div class="tpl-min-contact">${contactParts.map(c=>`<div>${esc(c)}</div>`).join('')}</div></div>${summarySec}${skillsSec}${expSec}${projSec}${eduSec}${certSec}</div>`;
-}else if(d.template==='Creative'){
-html=`<div class="ats-resume tpl-creative"><div class="tpl-band">${nameHtml}${contactHtml}</div><div class="tpl-creative-body">${summarySec}${skillsSec}${expSec}${projSec}${eduSec}${certSec}</div></div>`;
+}else if(d.template==='Executive'){
+const skills2=section('Skills',d.skills.length?`<ul class="tpl-skills2">${d.skills.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`:'');
+html=`<div class="ats-resume tpl-exec"><div class="tpl-exec-bar"></div>${nameHtml}${contactHtml}${summarySec}${skills2}${expSec}${projSec}${eduSec}${certSec}</div>`;
+}else if(d.template==='Elegant'){
+html=`<div class="ats-resume tpl-elegant"><div class="tpl-elegant-main">${nameHtml}${summarySec}${expSec}${projSec}</div><aside class="tpl-elegant-side">${contactList}${skillsListSec}${eduSec}${certSec}</aside></div>`;
+}else if(d.template==='TechMono'){
+html=`<div class="ats-resume tpl-tech"><div class="tpl-tech-head">${nameHtml}${contactHtml}</div>${summarySec}${skillsSec}${expSec}${projSec}${eduSec}${certSec}</div>`;
+}else if(d.template==='Split'){
+html=`<div class="ats-resume tpl-split"><div class="tpl-split-head"><div>${nameHtml}</div><div class="tpl-split-contact">${contactParts.map(c=>`<div>${esc(c)}</div>`).join('')}</div></div><div class="tpl-split-cols"><div class="tpl-split-left">${skillsListSec}${eduSec}${certSec}</div><div class="tpl-split-right">${summarySec}${expSec}${projSec}</div></div></div>`;
 }else{
 html=`<div class="ats-resume tpl-ats">${nameHtml}${contactHtml}${summarySec}${skillsSec}${expSec}${projSec}${eduSec}${certSec}</div>`;
 }
@@ -99,14 +106,44 @@ doc.setFont('helvetica','normal');doc.setFontSize(9.5);doc.setTextColor(71,85,10
 contactParts.slice(0,5).forEach((c,i)=>{doc.text(String(c).slice(0,52),553,44+i*13,{align:'right'})});
 doc.setDrawColor(203,213,225);doc.line(42,92,553,92);
 bodySections(wr);
-}else if(tpl==='Creative'){
-doc.setFillColor(255,107,87);doc.rect(0,0,W,118,'F');
-doc.setFillColor(15,118,110);doc.rect(0,118,W,8,'F');
-const band=writer(48,499,{y:52,color:[255,255,255],bottom:112});
-if(d.name)band.text(d.name,23,true,2);
-if(contactParts.length)band.text(contactParts.join(' | '),9.5,false,2);
-const wr=writer(48,499,{y:152,headColor:[232,80,61]});
+}else if(tpl==='Executive'){
+doc.setFillColor(6,78,59);doc.rect(0,0,W,14,'F');doc.setFillColor(231,201,138);doc.rect(0,14,W,4,'F');
+const wr=writer(48,499,{y:56,headColor:[6,78,59]});
+if(d.name)wr.text(d.name,22,true,2);
+if(contactParts.length)wr.text(contactParts.join(' | '),10,false,6);
+if(d.summary){wr.head('Professional Summary');wr.text(d.summary,10.5,false,4)}
+if(d.skills.length){wr.head('Skills');const half=Math.ceil(d.skills.length/2);const y0=wr.y;const L=writer(48,240,{y:y0});const R=writer(308,240,{y:y0});d.skills.slice(0,half).forEach(s=>L.bullet(s,10.5));d.skills.slice(half).forEach(s=>R.bullet(s,10.5));wr.y=Math.max(L.y,R.y)+4}
+bodySections(wr,{summary:true,skills:true});
+}else if(tpl==='Elegant'){
+const drawSide=()=>{doc.setFillColor(246,234,210);doc.rect(398,0,197,H,'F')};drawSide();
+const side=writer(422,150,{y:56,topY:56,font:'times',headColor:[146,64,14],headSize:11,onPage:drawSide});
+if(contactParts.length){side.head('Contact');contactParts.forEach(c=>side.text(c,9.5,false,3))}
+if(d.skills.length){side.head('Skills');d.skills.forEach(s=>side.bullet(s,10))}
+if(d.education.length){side.head('Education');d.education.forEach(e=>side.text(e.type+' - '+e.details+(e.gpa?' | GPA: '+e.gpa:''),9.5,false,3))}
+if(d.certifications.length){side.head('Certifications');d.certifications.forEach(c=>side.bullet(c,9.5))}
+doc.setPage(1);
+const main=writer(48,322,{y:56,topY:54,font:'times',headColor:[146,64,14],onPage:drawSide});
+if(d.name)main.text(d.name,22,true,6);
+bodySections(main,{skills:true,education:true,certifications:true});
+}else if(tpl==='TechMono'){
+const wr=writer(48,499,{font:'courier',headColor:[6,78,59],headSize:11});
+if(d.name)wr.text('> '+d.name,19,true,2);
+if(contactParts.length)wr.text(contactParts.join(' | '),9,false,6);
+doc.setDrawColor(6,78,59);doc.line(48,wr.y,547,wr.y);wr.y+=10;
 bodySections(wr);
+}else if(tpl==='Split'){
+if(d.name){doc.setFont('helvetica','bold');doc.setFontSize(21);doc.setTextColor(6,78,59);doc.text(d.name,48,58)}
+doc.setDrawColor(231,201,138);doc.setFillColor(255,251,240);doc.roundedRect(352,34,195,66,8,8,'FD');
+doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(71,85,105);
+contactParts.slice(0,4).forEach((c,i)=>doc.text(String(c).slice(0,42),364,52+i*13));
+doc.setDrawColor(6,78,59);doc.line(48,112,547,112);
+const left=writer(48,168,{y:136,topY:54,headSize:10.5,headColor:[6,78,59]});
+if(d.skills.length){left.head('Skills');d.skills.forEach(s=>left.bullet(s,10))}
+if(d.education.length){left.head('Education');d.education.forEach(e=>left.text(e.type+' - '+e.details+(e.gpa?' | GPA: '+e.gpa:''),9.5,false,3))}
+if(d.certifications.length){left.head('Certifications');d.certifications.forEach(c=>left.bullet(c,9.5))}
+doc.setPage(1);
+const right=writer(240,307,{y:136,topY:54,headColor:[6,78,59]});
+bodySections(right,{skills:true,education:true,certifications:true});
 }else{
 const wr=writer(48,499,{});
 if(d.name)wr.text(d.name,20,true,2);
