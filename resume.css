@@ -52,7 +52,13 @@ button:hover{background:#115e59}.btn-coral{background:#ff6b57}.btn-coral:hover{b
 .frame-icon{width:48px;height:48px;flex:none;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff;background:#0f766e}
 .frame-head-preview .frame-icon{background:#ff6b57}
 .frame-data .card:last-child{margin-bottom:0}
-.preview-scroll{overflow-y:auto;max-height:calc(100vh - 230px);border-radius:10px;padding:4px;scrollbar-color:#ff6b57 #ffe4dc}
-.resume-output{aspect-ratio:210/297;min-height:0;border:1px solid #e7e5e4;box-shadow:0 16px 40px rgba(0,0,0,.16)}
+.preview-scroll{overflow-y:auto;overflow-x:hidden;max-height:calc(100vh - 120px);border-radius:10px;padding:4px;scrollbar-color:#ff6b57 #ffe4dc}
+.resume-output{aspect-ratio:auto;height:auto;min-height:640px;overflow:visible;border:1px solid #e7e5e4;box-shadow:0 16px 40px rgba(0,0,0,.16)}
 @media(max-width:960px){.frame-preview{position:static}.preview-scroll{max-height:80vh}.frame{padding:16px;border-radius:24px}.frame-head h2{font-size:23px}}
-@media(max-width:560px){.frame{padding:13px}.frame-icon{width:42px;height:42px}.resume-output{aspect-ratio:auto;min-height:520px}}
+@media(max-width:560px){.frame{padding:13px}.frame-icon{width:42px;height:42px}.resume-output{aspect-ratio:auto;height:auto;min-height:520px;overflow:visible}.preview-scroll{max-height:85vh}}
+
+/* Preview overflow fix: paper grows with content, frame scrolls */
+.frame-preview{min-width:0;overflow:hidden}
+.preview-scroll{overscroll-behavior:contain}
+.resume-output{width:100%;box-sizing:border-box;overflow-wrap:break-word}
+.ats-resume{overflow:visible}
