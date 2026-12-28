@@ -10,7 +10,7 @@
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ResumeBuilder">
 <meta name="twitter:description" content="Build a clean ATS resume with live preview and PDF download.">
 <meta name="twitter:image" content="https://resumebuilder-silk.vercel.app/og-image.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet"><script>(function(){try{var p=localStorage.getItem('rb-appearance')||'system';var d=p==='dark'||(p==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.appearance=p;document.documentElement.dataset.theme=d?'dark':'light';document.documentElement.style.colorScheme=d?'dark':'light'}catch(e){}})();</script><link rel="stylesheet" href="login.css?v=msghighlight1"></head>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet"><script>(function(){try{var p=localStorage.getItem('rb-appearance')||'system';var d=p==='dark'||(p==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.appearance=p;document.documentElement.dataset.theme=d?'dark':'light';document.documentElement.style.colorScheme=d?'dark':'light'}catch(e){}})();</script><link rel="stylesheet" href="login.css?v=otpbox1"></head>
 <body>
 <header class="topbar"><div class="logo">Resume<span>Builder</span></div><div class="top-actions"><div class="appearance" role="group" aria-label="Appearance"><span class="appearance-label">Appearance</span><div class="appearance-switch"><button type="button" data-appearance-choice="light" aria-pressed="false">Light</button><button type="button" data-appearance-choice="system" aria-pressed="false">System</button><button type="button" data-appearance-choice="dark" aria-pressed="false">Dark</button></div></div><div class="badge">✦ Premium · ATS-friendly · Free</div></div></header>
 <main class="container">
@@ -33,8 +33,8 @@
 <label for="password">Password</label><input type="password" id="password" required placeholder="Create a password">
 <label for="confirm_password">Confirm password</label><input type="password" id="confirm_password" required placeholder="Repeat password">
 <label for="otp">OTP</label><input type="text" id="otp" placeholder="Enter OTP">
-<button type="button" id="getOtpBtn">Get OTP</button>
+<button type="button" id="getOtpBtn">Get OTP</button><div id="otpBox" class="otp-box" hidden role="status" aria-live="polite"><span class="otp-label">Your OTP</span><strong id="otpCode" class="otp-code"></strong><span class="otp-note">Enter this OTP above to register.</span></div>
 <button type="submit">Register →</button><p id="message"></p>
 <p class="toggle-form">Already have an account? <a href="#" id="showLogin">Login here</a></p></form>
 </section></main>
-<script src="appearance.js?v=loginfix1"></script><script src="login.js?v=msghighlight1"></script></body></html>
+<script src="appearance.js?v=loginfix1"></script><script src="login.js?v=otpbox1"></script></body></html>

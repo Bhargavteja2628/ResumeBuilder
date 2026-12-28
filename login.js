@@ -84,8 +84,11 @@ document.getElementById('getOtpBtn').addEventListener('click', function () {
     }
     var otp = generateOtp();
     sessionStorage.setItem('otp', otp);
-    alert('OTP sent to ' + email + ': ' + otp);
-    showMessage(document.getElementById('message'), 'OTP has been sent to your email.', 'success');
+    var otpBox = document.getElementById('otpBox');
+    document.getElementById('otpCode').innerText = otp;
+    otpBox.hidden = false;
+    showMessage(document.getElementById('message'), 'OTP ready. Enter the OTP shown in the highlighted box.', 'success');
+    document.getElementById('otp').focus();
 });
 
 // Login
