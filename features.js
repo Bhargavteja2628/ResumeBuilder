@@ -82,9 +82,23 @@ set('languages',sectionText(['languages'],['achievements','links','certification
 set('achievements',sectionText(['achievements'],['languages','links']).slice(0,600));
 const edu=sectionText(['education'],['skills','projects','experience','certifications']);if(edu)set('education-details',edu.split('\n')[0].slice(0,160));
 KEYWORDS.forEach(k=>{if(text.toLowerCase().includes(k.toLowerCase()))addSkillValue('programming-skills',k)});
-generateResume(false);alert('Resume imported. Please check every field and correct mistakes.')}
+generateResume(false)}
+function importStatus(msg){const n=$('import-status');if(n)n.textContent=msg}
+async function ocrText(file){importStatus('Reading photo... first time may take 20-40 seconds. Please wait.');
+if(!window.Tesseract){await new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+const r=await Tesseract.recognize(file,'eng',{logger:m=>{if(m.status==='recognizing text')importStatus('Reading photo... '+Math.round((m.progress||0)*100)+'%')}});
+return r&&r.data?r.data.text:''}
+window.toggleImportText=function(){const b=$('import-text-box');if(b){b.hidden=!b.hidden;if(!b.hidden)$('import-text').focus()}};
+window.importPastedText=function(){const v=$('import-text')?$('import-text').value.trim():'';if(!v){importStatus('Paste your resume text first.');return}
+try{parseImport(v);importStatus('Text imported. Please check every field.')}catch(e){importStatus('Could not read this text. Check and try again.')}};
 window.importResume=async function(input){const f=input.files&&input.files[0];if(!f)return;
-try{const text=/pdf$/i.test(f.name)||f.type==='application/pdf'?await pdfText(f):await f.text();parseImport(text)}catch(e){alert('Could not read this file. Try a PDF or text resume.')}input.value=''};
+try{let text='';const isPdf=/pdf$/i.test(f.name)||f.type==='application/pdf';const isImg=/^image\//.test(f.type)||/\.(png|jpe?g|webp|bmp|gif)$/i.test(f.name);
+if(isPdf){importStatus('Reading PDF...');text=await pdfText(f)}
+else if(isImg){text=await ocrText(f)}
+else{importStatus('Reading text file...');text=await f.text()}
+if(!text||!text.trim())throw new Error('empty');
+parseImport(text);importStatus((isPdf?'PDF':isImg?'Photo':'Text')+' imported. Please check every field and correct mistakes.')}
+catch(e){importStatus('Could not read this file. Try a clear PDF, photo, or text resume.')}input.value=''};
 /* photo */
 document.addEventListener('change',e=>{if(e.target.id==='photo'&&e.target.files[0]){const r=new FileReader();r.onload=()=>{photoData=r.result;generateResume(false)};r.readAsDataURL(e.target.files[0])}});
 /* PDF custom when needed */
