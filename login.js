@@ -70,9 +70,11 @@ document.getElementById('registerForm').addEventListener('submit', function (eve
     accounts[email] = password;
     saveAccounts(accounts);
     sessionStorage.removeItem('otp');
-    startSession(email);
-    showMessage(message, 'Registration successful. Opening your resume builder...', 'success');
-    setTimeout(function () { window.location.href = 'resume.html'; }, 700);
+    var otpBox = document.getElementById('otpBox');
+    if (otpBox) otpBox.hidden = true;
+    showLoginForm(email);
+    showMessage(document.getElementById('loginMessage'), 'Registration successful. Please login to continue.', 'success');
+    document.getElementById('login_password').focus();
 });
 
 // OTP (shown on screen, simulated sending)
