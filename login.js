@@ -89,6 +89,8 @@ document.getElementById('getOtpBtn').addEventListener('click', function () {
     var otpBox = document.getElementById('otpBox');
     document.getElementById('otpCode').innerText = otp;
     otpBox.hidden = false;
+    var copyBtn = document.getElementById('copyOtpBtn');
+    if (copyBtn) copyBtn.textContent = 'Copy';
     showMessage(document.getElementById('message'), 'OTP ready. Enter the OTP shown in the highlighted box.', 'success');
     document.getElementById('otp').focus();
 });
@@ -118,3 +120,20 @@ try {
     if (lastUser) document.getElementById('login_email').value = lastUser;
 } catch (e) {}
 showRegisterForm();
+
+// Copy OTP button
+document.getElementById('copyOtpBtn').addEventListener('click', function () {
+    var code = document.getElementById('otpCode').innerText.trim();
+    var btn = this;
+    function done() { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 2000); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(done).catch(function () { fallbackCopy(code); done(); });
+    } else { fallbackCopy(code); done(); }
+});
+function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+}
