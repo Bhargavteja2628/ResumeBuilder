@@ -62,11 +62,55 @@ const box=$('share-box'),inp=$('share-link');if(box&&inp){box.style.display='fle
 if(navigator.clipboard)navigator.clipboard.writeText(url).then(()=>alert('Share link copied. Anyone with link can view this resume.')).catch(()=>{})};
 window.copyShare=function(){const inp=$('share-link');if(inp){inp.select();navigator.clipboard&&navigator.clipboard.writeText(inp.value);alert('Share link copied.')}};
 /* 2 import */
-async function pdfText(file){if(!window.pdfjsLib){await new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)});}
-pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-const buf=await file.arrayBuffer();const pdf=await pdfjsLib.getDocument({data:buf}).promise();let out='';
-for(let p=1;p<=pdf.numPages;p++){const page=await pdf.getPage(p);const tc=await page.getTextContent();let lastY=null;
-tc.items.forEach(it=>{if(lastY!==null&&Math.abs(it.transform[5]-lastY)>2)out+='\n';out+=it.str+' ';lastY=it.transform[5]});out+='\n'}return out}
+function importStatus(msg,kind){const n=$('import-status');if(n){n.textContent=msg;n.className='import-status'+(kind?' import-'+kind:'')}}
+function loadScript(urls,globalName,timeoutMs){return new Promise(async(resolve,reject)=>{
+  if(window[globalName])return resolve(window[globalName]);
+  let lastErr=null;
+  for(const url of urls){
+    try{await new Promise((res,rej)=>{const s=document.createElement('script');s.src=url;s.async=true;
+      const t=setTimeout(()=>rej(new Error('loading timed out')),timeoutMs||45000);
+      s.onload=()=>{clearTimeout(t);window[globalName]?res():rej(new Error('library did not start'))};
+      s.onerror=()=>{clearTimeout(t);rej(new Error('could not download reader library'))};
+      document.head.appendChild(s)});return resolve(window[globalName])}
+    catch(e){lastErr=e}
+  }
+  reject(new Error('Reader library could not load. Check internet and try again. ('+(lastErr&&lastErr.message||'load failed')+')'))})}
+async function loadPdfJs(){
+  const lib=await loadScript([
+    'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
+    'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js',
+    'https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.min.js'],'pdfjsLib');
+  try{lib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'}catch(e){}
+  return lib}
+async function pdfText(file){
+  const lib=await loadPdfJs();
+  const buf=await file.arrayBuffer();
+  let pdf;
+  try{pdf=await lib.getDocument({data:new Uint8Array(buf)}).promise}
+  catch(e){
+    if(/password/i.test(e&&e.message||''))throw new Error('This PDF is password protected. Remove the password, or import a photo/text instead.');
+    /* worker may fail on some phones: retry with worker from another CDN, then no-worker */
+    try{lib.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+      pdf=await lib.getDocument({data:new Uint8Array(buf.slice(0))}).promise}
+    catch(e2){throw new Error('PDF reader failed: '+((e2&&e2.message)||(e&&e.message)||'unknown error'))}
+  }
+  let out='';
+  for(let p=1;p<=pdf.numPages;p++){const page=await pdf.getPage(p);const tc=await page.getTextContent();let lastY=null;
+    tc.items.forEach(it=>{if(lastY!==null&&Math.abs(it.transform[5]-lastY)>2)out+='\n';out+=it.str+' ';lastY=it.transform[5]});out+='\n'}
+  if(out.replace(/\s/g,'').length>=40)return out;
+  /* Scanned / image PDF: render pages and OCR them */
+  importStatus('This PDF has no readable text (scanned). Reading it as photo... please wait.');
+  let ocr='';
+  const pages=Math.min(pdf.numPages,3);
+  for(let p=1;p<=pages;p++){
+    const page=await pdf.getPage(p);const vp=page.getViewport({scale:2});
+    const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;
+    await page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
+    const blob=await new Promise(r=>c.toBlob(r,'image/png'));
+    if(blob)ocr+=await ocrText(blob,'PDF page '+p+'/'+pages)+'\n';
+  }
+  if(!ocr.trim())throw new Error('No text found in this PDF. It may be a scanned image with unclear text. Try a clear photo or paste text.');
+  return ocr}
 function parseImport(text){const set=(id,v)=>{if(v&&$(id))$(id).value=v};const ls=text.split(/\n+/).map(x=>x.trim()).filter(Boolean);
 const email=(text.match(/[\w.+-]+@[\w-]+\.[\w.]+/)||[])[0];set('email',email);
 const phone=(text.match(/(\+?\d[\d\s-]{8,}\d)/)||[])[1];set('phone',phone&&phone.trim());
@@ -81,24 +125,78 @@ set('certifications',sectionText(['certifications','certificates'],['languages',
 set('languages',sectionText(['languages'],['achievements','links','certifications']).slice(0,300));
 set('achievements',sectionText(['achievements'],['languages','links']).slice(0,600));
 const edu=sectionText(['education'],['skills','projects','experience','certifications']);if(edu)set('education-details',edu.split('\n')[0].slice(0,160));
-KEYWORDS.forEach(k=>{if(text.toLowerCase().includes(k.toLowerCase()))addSkillValue('programming-skills',k)});
-generateResume(false)}
-function importStatus(msg){const n=$('import-status');if(n)n.textContent=msg}
-async function ocrText(file){importStatus('Reading photo... first time may take 20-40 seconds. Please wait.');
-if(!window.Tesseract){await new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
-const r=await Tesseract.recognize(file,'eng',{logger:m=>{if(m.status==='recognizing text')importStatus('Reading photo... '+Math.round((m.progress||0)*100)+'%')}});
-return r&&r.data?r.data.text:''}
+try{(typeof KEYWORDS!=='undefined'?KEYWORDS:[]).forEach(k=>{if(text.toLowerCase().includes(k.toLowerCase()))addSkillValue('programming-skills',k)})}catch(e){}
+try{generateResume(false)}catch(e){}}
+async function shrinkImage(file){
+  /* Large phone photos can crash OCR on mobile: downscale to max 2000px JPEG */
+  try{
+    let bmp=null;
+    if(window.createImageBitmap){try{bmp=await createImageBitmap(file)}catch(e){}}
+    if(!bmp){bmp=await new Promise((res,rej)=>{const img=new Image();const u=URL.createObjectURL(file);
+      img.onload=()=>{URL.revokeObjectURL(u);res(img)};img.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('photo format not supported by this browser (try JPG/PNG screenshot)'))};img.src=u})}
+    const w=bmp.width,h=bmp.height,max=2000;
+    if(w<=max&&h<=max&&file.size<4000000)return file;
+    const scale=Math.min(1,max/Math.max(w,h));
+    const c=document.createElement('canvas');c.width=Math.round(w*scale);c.height=Math.round(h*scale);
+    c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+    const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',0.92));
+    return blob||file;
+  }catch(e){if(/not supported/.test(e.message))throw e;return file}}
+async function ocrText(file,label){
+  importStatus('Reading '+(label||'photo')+'... first time may take 20-40 seconds. Please wait.');
+  const T=await loadScript([
+    'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js',
+    'https://unpkg.com/tesseract.js@5/dist/tesseract.min.js'],'Tesseract',60000);
+  const img=await shrinkImage(file);
+  let timer;
+  const timeout=new Promise((_,rej)=>{timer=setTimeout(()=>rej(new Error('Photo reading timed out. Try a smaller, clear JPG/PNG photo, or paste text.')),180000)});
+  try{
+    const r=await Promise.race([T.recognize(img,'eng',{logger:m=>{if(m.status==='recognizing text')importStatus('Reading '+(label||'photo')+'... '+Math.round((m.progress||0)*100)+'%')}}),timeout]);
+    const text=r&&r.data?r.data.text:'';
+    if(!text.trim())throw new Error('No text found in this photo. Use a clear, straight, full-page photo.');
+    return text;
+  }finally{clearTimeout(timer)}}
+async function docxText(file){
+  const M=await loadScript([
+    'https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js',
+    'https://cdn.jsdelivr.net/npm/mammoth@1.6.0/mammoth.browser.min.js'],'mammoth');
+  const buf=await file.arrayBuffer();
+  const r=await M.extractRawText({arrayBuffer:buf});
+  if(!r||!r.value||!r.value.trim())throw new Error('No text found in this Word file.');
+  return r.value}
 window.toggleImportText=function(){const b=$('import-text-box');if(b){b.hidden=!b.hidden;if(!b.hidden)$('import-text').focus()}};
-window.importPastedText=function(){const v=$('import-text')?$('import-text').value.trim():'';if(!v){importStatus('Paste your resume text first.');return}
-try{parseImport(v);importStatus('Text imported. Please check every field.')}catch(e){importStatus('Could not read this text. Check and try again.')}};
+window.importPastedText=function(){const v=$('import-text')?$('import-text').value.trim():'';if(!v){importStatus('Paste your resume text first.','error');return}
+try{parseImport(v);importStatus('Text imported. Please check every field.','success')}catch(e){importStatus('Could not read this text: '+(e.message||e),'error')}};
 window.importResume=async function(input){const f=input.files&&input.files[0];if(!f)return;
-try{let text='';const isPdf=/pdf$/i.test(f.name)||f.type==='application/pdf';const isImg=/^image\//.test(f.type)||/\.(png|jpe?g|webp|bmp|gif)$/i.test(f.name);
-if(isPdf){importStatus('Reading PDF...');text=await pdfText(f)}
-else if(isImg){text=await ocrText(f)}
-else{importStatus('Reading text file...');text=await f.text()}
-if(!text||!text.trim())throw new Error('empty');
-parseImport(text);importStatus((isPdf?'PDF':isImg?'Photo':'Text')+' imported. Please check every field and correct mistakes.')}
-catch(e){importStatus('Could not read this file. Try a clear PDF, photo, or text resume.')}input.value=''};
+  let kind='Text';
+  try{
+    if(f.size===0)throw new Error('This file is empty (0 bytes). Choose the file again.');
+    if(f.size>25*1024*1024)throw new Error('File is too large ('+Math.round(f.size/1048576)+' MB). Use a file under 25 MB.');
+    /* Detect by file content, not only name/type (phones often give empty type) */
+    const head=new Uint8Array(await f.slice(0,8).arrayBuffer());
+    const magic=String.fromCharCode.apply(null,[...head]);
+    const isPdf=magic.startsWith('%PDF')||/\.pdf$/i.test(f.name)||f.type==='application/pdf';
+    const isDocx=/\.docx$/i.test(f.name)||(head[0]===0x50&&head[1]===0x4B&&/word|docx/i.test(f.type+' '+f.name));
+    const isImg=/^image\//.test(f.type)||/\.(png|jpe?g|webp|bmp|gif|heic|heif)$/i.test(f.name)||
+      (head[0]===0x89&&head[1]===0x50)||(head[0]===0xFF&&head[1]===0xD8)||magic.startsWith('GIF')||magic.startsWith('RIFF');
+    let text='';
+    if(isPdf){kind='PDF';importStatus('Reading PDF...');text=await pdfText(f)}
+    else if(isDocx){kind='Word file';importStatus('Reading Word file...');text=await docxText(f)}
+    else if(isImg){kind='Photo';text=await ocrText(f)}
+    else if(/\.(doc)$/i.test(f.name))throw new Error('Old .doc files are not supported. Save as PDF or .docx, or paste text.');
+    else{kind='Text';importStatus('Reading text file...');text=await f.text();
+      if(/[\x00-\x08\x0E-\x1F]/.test(text.slice(0,2000)))throw new Error('This is not a text file. Import PDF, photo, Word (.docx), or paste text.')}
+    if(!text||!text.trim())throw new Error('No text found in this file.');
+    /* Keep extracted text visible so user can check / re-fill */
+    const box=$('import-text-box'),ta=$('import-text');
+    if(box&&ta){ta.value=text.trim().slice(0,20000)}
+    parseImport(text);
+    importStatus(kind+' imported. Please check every field and correct mistakes.','success');
+  }catch(e){
+    console.error('Import failed',e);
+    importStatus('Could not read this file. Reason: '+((e&&e.message)||'unknown error')+' You can also paste resume text with Import Text.','error');
+  }
+  input.value=''};
 /* photo */
 document.addEventListener('change',e=>{if(e.target.id==='photo'&&e.target.files[0]){const r=new FileReader();r.onload=()=>{photoData=r.result;generateResume(false)};r.readAsDataURL(e.target.files[0])}});
 /* PDF custom when needed */

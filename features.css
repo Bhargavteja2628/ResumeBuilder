@@ -31,3 +31,9 @@ html[data-theme=dark] .saved-item{background:rgba(6,40,34,.65)}
 .import-status{min-height:20px;font-weight:700;color:#0f766e}
 html[data-theme="dark"] .import-box{background:rgba(6,40,36,.55);border-color:rgba(94,234,212,.3)}
 html[data-theme="dark"] .import-status{color:#5eead4}
+
+.import-status{font-weight:700}
+.import-success{color:#047857;background:#ecfdf5;border:1px solid #6ee7b7;border-radius:12px;padding:10px 12px}
+.import-error{color:#881337;background:#fff1f2;border:1px solid #fda4af;border-left:5px solid #e11d48;border-radius:12px;padding:10px 12px}
+[data-theme="dark"] .import-success{color:#a7f3d0;background:rgba(6,78,59,.55);border-color:#10b981}
+[data-theme="dark"] .import-error{color:#ffe4e6;background:rgba(80,7,36,.65);border-color:#fb7185}
