@@ -123,3 +123,18 @@ html[data-theme="dark"] .appearance-switch button:hover{background:rgba(255,255,
 html[data-theme="dark"] .topbar{background:linear-gradient(180deg,rgba(16,58,47,.18),rgba(4,24,19,.14));border-color:rgba(167,243,208,.16);box-shadow:0 8px 24px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.1)}
 html[data-theme="dark"] .appearance-switch{background:rgba(255,255,255,.05);-webkit-backdrop-filter:blur(7px) saturate(140%);backdrop-filter:blur(7px) saturate(140%)}
 html[data-theme="dark"] .appearance-switch button:hover{background:rgba(255,255,255,.1)}
+
+/* ===== Highlighted auth messages (error / success / info) ===== */
+#message,#loginMessage{display:none;margin:16px 0 4px;padding:13px 15px 13px 44px;border-radius:14px;font-weight:800;font-size:15px;line-height:1.45;position:relative;text-align:left;min-height:0}
+#message.show,#loginMessage.show{display:block}
+#message:before,#loginMessage:before{position:absolute;left:14px;top:12px;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;line-height:1}
+#message.msg-error,#loginMessage.msg-error{background:#fff1f2;border:1.5px solid #f43f5e;border-left:6px solid #e11d48;color:#881337;box-shadow:0 10px 24px rgba(225,29,72,.16)}
+#message.msg-error:before,#loginMessage.msg-error:before{content:"!";background:#e11d48;color:#fff}
+#message.msg-success,#loginMessage.msg-success{background:#ecfdf5;border:1.5px solid #10b981;border-left:6px solid #059669;color:#064e3b;box-shadow:0 10px 24px rgba(5,150,105,.16)}
+#message.msg-success:before,#loginMessage.msg-success:before{content:"\2713";background:#059669;color:#fff}
+#message.msg-info,#loginMessage.msg-info{background:#fffbeb;border:1.5px solid #f59e0b;border-left:6px solid #d97706;color:#78350f;box-shadow:0 10px 24px rgba(217,119,6,.16)}
+#message.msg-info:before,#loginMessage.msg-info:before{content:"i";background:#d97706;color:#fff}
+html[data-theme="dark"] #message.msg-error,html[data-theme="dark"] #loginMessage.msg-error{background:linear-gradient(160deg,rgba(159,18,57,.55),rgba(69,10,10,.72));border-color:#fb7185;border-left-color:#f43f5e;color:#ffe4e6;box-shadow:0 12px 28px rgba(0,0,0,.45)}
+html[data-theme="dark"] #message.msg-error:before,html[data-theme="dark"] #loginMessage.msg-error:before{background:#f43f5e;color:#fff}
+html[data-theme="dark"] #message.msg-success,html[data-theme="dark"] #loginMessage.msg-success{background:linear-gradient(160deg,rgba(6,95,70,.6),rgba(2,44,34,.75));border-color:#34d399;border-left-color:#10b981;color:#d1fae5;box-shadow:0 12px 28px rgba(0,0,0,.45)}
+html[data-theme="dark"] #message.msg-info,html[data-theme="dark"] #loginMessage.msg-info{background:linear-gradient(160deg,rgba(146,64,14,.55),rgba(69,26,3,.72));border-color:#fbbf24;border-left-color:#f59e0b;color:#fef3c7;box-shadow:0 12px 28px rgba(0,0,0,.45)}

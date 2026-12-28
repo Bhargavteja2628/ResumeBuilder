@@ -13,6 +13,13 @@ function loadAccounts() {
 function saveAccounts(accounts) {
     try { localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts)); } catch (e) {}
 }
+
+function showMessage(el, text, type) {
+    if (!el) return;
+    el.innerText = text;
+    el.className = 'show msg-' + (type || 'info');
+    el.setAttribute('role', type === 'error' ? 'alert' : 'status');
+}
 function normEmail(v) { return (v || '').trim().toLowerCase(); }
 function generateOtp() {
     return Math.floor(100000 + Math.random() * 900000).toString();
@@ -50,21 +57,21 @@ document.getElementById('registerForm').addEventListener('submit', function (eve
     var accounts = loadAccounts();
     var message = document.getElementById('message');
 
-    if (!email || !password) { message.innerText = 'Enter email and password.'; return; }
+    if (!email || !password) { showMessage(message, 'Enter email and password.', 'error'); return; }
     if (accounts[email]) {
-        message.innerText = 'Email already registered. Please login.';
+        showMessage(message, 'Email already registered. Please login.', 'info');
         setTimeout(function () { showLoginForm(email); }, 800);
         return;
     }
-    if (password !== confirmPassword) { message.innerText = 'Passwords do not match.'; return; }
-    if (!storedOtp) { message.innerText = 'Tap Get OTP first, then enter the OTP.'; return; }
-    if (otp !== storedOtp) { message.innerText = 'Invalid OTP.'; return; }
+    if (password !== confirmPassword) { showMessage(message, 'Passwords do not match.', 'error'); return; }
+    if (!storedOtp) { showMessage(message, 'Tap Get OTP first, then enter the OTP.', 'error'); return; }
+    if (otp !== storedOtp) { showMessage(message, 'Invalid OTP.', 'error'); return; }
 
     accounts[email] = password;
     saveAccounts(accounts);
     sessionStorage.removeItem('otp');
     startSession(email);
-    message.innerText = 'Registration successful. Opening your resume builder...';
+    showMessage(message, 'Registration successful. Opening your resume builder...', 'success');
     setTimeout(function () { window.location.href = 'resume.html'; }, 700);
 });
 
@@ -72,13 +79,13 @@ document.getElementById('registerForm').addEventListener('submit', function (eve
 document.getElementById('getOtpBtn').addEventListener('click', function () {
     var email = normEmail(document.getElementById('email').value);
     if (!email) {
-        document.getElementById('message').innerText = 'Please enter your email first.';
+        showMessage(document.getElementById('message'), 'Please enter your email first.', 'error');
         return;
     }
     var otp = generateOtp();
     sessionStorage.setItem('otp', otp);
     alert('OTP sent to ' + email + ': ' + otp);
-    document.getElementById('message').innerText = 'OTP has been sent to your email.';
+    showMessage(document.getElementById('message'), 'OTP has been sent to your email.', 'success');
 });
 
 // Login
@@ -90,13 +97,13 @@ document.getElementById('loginForm').addEventListener('submit', function (event)
     var loginMessage = document.getElementById('loginMessage');
 
     if (accounts[email] && accounts[email] === password) {
-        loginMessage.innerText = 'Login successful!';
+        showMessage(loginMessage, 'Login successful!', 'success');
         startSession(email);
         setTimeout(function () { window.location.href = 'resume.html'; }, 500);
     } else if (!accounts[email]) {
-        loginMessage.innerText = 'No account found for this email. Please create account first.';
+        showMessage(loginMessage, 'No account found for this email. Please create account first.', 'error');
     } else {
-        loginMessage.innerText = 'Incorrect password.';
+        showMessage(loginMessage, 'Incorrect password.', 'error');
     }
 });
 
