@@ -1,228 +1,36 @@
-function addEducation() {
-    const educationType = document.getElementById('education-type').value;
-    const educationDetails = document.getElementById('education-details').value;
-    const gpa = document.getElementById('gpa').value;
-    const educationStart = document.getElementById('education-start').value;
-    const educationEnd = document.getElementById('education-end').value;
-
-    const educationList = document.getElementById('education-list');
-
-    // Check if the table already exists
-    let table = document.getElementById('education-table');
-    if (!table) {
-        // Create the table if it does not exist
-        table = document.createElement('table');
-        table.id = 'education-table';
-        table.innerHTML = `
-            <tr>
-                <th>Type</th>
-                <th>Education</th>
-                <th>GPA</th>
-                <th>Duration</th>
-            </tr>
-        `;
-        educationList.appendChild(table);
-    }
-
-    // Add a new row to the existing table
-    const newRow = table.insertRow();
-    newRow.innerHTML = `
-        <td>${educationType}</td>
-        <td>${educationDetails}</td>
-        <td>${gpa}</td>
-        <td>${educationStart} To ${educationEnd}</td>
-    `;
-}
-
-function addProject() {
-    const projectTitle = document.getElementById('project-title').value;
-    const projectDescription = document.getElementById('project-description').value;
-    const projectDuration = document.getElementById('project-duration').value;
-
-    const projectList = document.getElementById('project-list');
-
-    if (projectTitle && projectDescription && projectDuration) {
-        const projectItem = document.createElement('div');
-        projectItem.className = 'project-item';
-        projectItem.innerHTML = `
-            <h4>${projectTitle}</h4>
-            <p>${projectDescription}</p>
-            <p><strong>Duration:</strong> ${projectDuration}</p>
-        `;
-        projectList.appendChild(projectItem);
-
-        // Clear the input fields
-        document.getElementById('project-title').value = '';
-        document.getElementById('project-description').value = '';
-        document.getElementById('project-duration').value = '';
-    } else {
-        alert('Please fill in all project details.');
-    }
-}
-
-function generateResume() {
-    const templateSelect = document.getElementById('template-type').value;
-    const name = document.getElementById('name').value;
-    const phone = document.getElementById('phone').value;
-    const email = document.getElementById('email').value;
-    const address = document.getElementById('address').value;
-    const github = document.getElementById('github').value;
-    const linkedin = document.getElementById('linkedin').value;
-    const summary = document.getElementById('summary').value;
-
-    const employment = document.getElementById('employment').value;
-    const employmentStart = document.getElementById('employment-start').value;
-    const employmentEnd = document.getElementById('employment-end').value;
-
-    const employmentDetails = employment ? `<p>${employment} (${employmentStart} - ${employmentEnd || 'Present'})</p>` : '';
-
-    const educationList = document.getElementById('education-list').innerHTML;
-    const projectList = document.getElementById('project-list').innerHTML;
-
-    const programmingSkills = [...document.querySelectorAll('#programming-skills input:checked')].map(input => input.value);
-    const hardwareSkills = [...document.querySelectorAll('#hardware-skills input:checked')].map(input => input.value);
-
-    displayResume(templateSelect, name, phone, email, address, github, linkedin, summary, employmentDetails, educationList, projectList, programmingSkills, hardwareSkills);
-
-    // Show the download button after resume generation
-    document.getElementById('download-btn').style.display = 'block';
-}
-
-function displayResume(templateSelect, name, phone, email, address, github, linkedin, summary, employmentDetails, educationList, projectList, programmingSkills, hardwareSkills) {
-    let resumeOutput = '';
-
-    if (templateSelect === 'Template2') {
-        resumeOutput = `
-            <div class="header2">
-                <img src="${document.getElementById('photo').files[0] ? URL.createObjectURL(document.getElementById('photo').files[0]) : ''}" alt="Photo">
-                <div class="contact-info">
-                    ${name ? `<h2>${name}</h2>` : ''}
-                    ${phone ? `<p><i class="fas fa-phone"></i><strong> Phone :</strong> ${phone}</p>` : ''}
-                    ${email ? `<p><i class="fas fa-envelope"></i><strong> Email :</strong> <a href="mailto:${email}">${email}</a></p>` : ''}
-                    ${address ? `<p><i class="fas fa-map-marker-alt"></i><strong> Location :</strong> ${address}</p>` : ''}
-                    ${linkedin ? `<p><i class="fab fa-linkedin"></i><strong> LinkedIn :</strong> <a href="${linkedin}" target="_blank">${linkedin}</a></p>` : ''}
-                    ${github ? `<p><i class="fab fa-github"></i><strong> GitHub :</strong> <a href="${github}" target="_blank">${github}</a></p>` : ''}
-                </div>
-            </div>
-
-            ${summary ? `<div class="section-title2"><u>Summary :</u></div><p>${summary}</p>` : ''}
-            ${educationList ? `<div class="section-title2"><u>Education :</u></div>${educationList}` : ''}
-            ${employmentDetails ? `<div class="section-title2"><u>Employment :</u></div>${employmentDetails}` : ''}
-            ${projectList ? `<div class="section-title2"><u>Projects :</u></div>${projectList}` : ''}
-
-            ${(programmingSkills.length || hardwareSkills.length) ? `
-                <div class="section-title2"><u>Skills :</u></div>
-                ${programmingSkills.length ? `
-                    <h4>Programming Skills :</h4>
-                    <ul class="skills-list">
-                        ${programmingSkills.map(skill => `<li>${skill}</li>`).join('')}
-                    </ul>
-                ` : ''}
-                ${hardwareSkills.length ? `
-                    <h4>Hardware Skills :</h4>
-                    <ul class="skills-list">
-                        ${hardwareSkills.map(skill => `<li>${skill}</li>`).join('')}
-                    </ul>
-                ` : ''}
-            ` : ''}
-        `;
-    } else if (templateSelect === 'Template1') {
-        resumeOutput = `
-            <div class="header1">
-                <div class="name">
-                    ${name ? `<h2>${name}</h2>` : ''}
-                    ${phone ? `<p><i class="fas fa-phone"></i><strong>Phone :</strong> ${phone}</p>` : ''}
-                    ${email ? `<p><i class="fas fa-envelope"></i><strong>Email :</strong> <a href="mailto:${email}">${email}</a></p>` : ''}
-                    ${address ? `<p><i class="fas fa-map-marker-alt"></i><strong>Location :</strong> ${address}</p>` : ''}
-                    ${linkedin ? `<p><i class="fab fa-linkedin"></i><strong>LinkedIn :</strong> <a href="${linkedin}" target="_blank">${linkedin}</a></p>` : ''}
-                    ${github ? `<p><i class="fab fa-github"></i><strong>GitHub :</strong> <a href="${github}" target="_blank">${github}</a></p>` : ''}
-                </div>
-                <div class="profile-photo">
-                    <img src="${document.getElementById('photo').files[0] ? URL.createObjectURL(document.getElementById('photo').files[0]) : ''}" alt="Photo" />
-                </div>
-            </div>
-
-            ${summary ? `
-                <div class="section">
-                    <h3 class="section-title1">Summary</h3>
-                    <p>${summary}</p>
-                </div>
-            ` : ''}
-            ${educationList ? `
-                <div class="section">
-                    <h3 class="section-title1">Education</h3>
-                    ${educationList}
-                </div>
-            ` : ''}
-            ${employmentDetails ? `
-                <div class="section">
-                    <h3 class="section-title1">Employment</h3>
-                    ${employmentDetails}
-                </div>
-            ` : ''}
-
-            ${projectList ? `
-                <div class="section">
-                    <h3 class="section-title1">Projects</h3>
-                    ${projectList}
-                </div>
-            ` : ''}
-
-            ${(programmingSkills.length || hardwareSkills.length) ? `
-                <div class="section">
-                    <h3 class="section-title1">Skills</h3>
-                    ${programmingSkills.length ? `
-                        <div class="skill-subsection">
-                            <h4>Programming Skills :</h4>
-                            <ul class="skills-list">
-                                ${programmingSkills.map(skill => `<li>${skill}</li>`).join('')}
-                            </ul>
-                        </div>
-                    ` : ''}
-                    ${hardwareSkills.length ? `
-                        <div class="skill-subsection">
-                            <h4>Hardware Skills :</h4>
-                            <ul class="skills-list">
-                                ${hardwareSkills.map(skill => `<li>${skill}</li>`).join('')}
-                            </ul>
-                        </div>
-                    ` : ''}
-                </div>
-            ` : ''}
-        `;
-    }
-
-    // Set the resume output
-    document.getElementById('resume-output').innerHTML = resumeOutput;
-}
-
-function downloadResume() {
-    const element = document.getElementById('resume-output');
-    html2pdf().from(element).save();
-}
-
-function addProgrammingSkill() {
-    const skill = document.getElementById('custom-programming-skill').value;
-    if (skill) {
-        const list = document.getElementById('programming-skills');
-        const label = document.createElement('label');
-        label.innerHTML = `<input type="checkbox" value="${skill}"> ${skill}`;
-        list.appendChild(label);
-        document.getElementById('custom-programming-skill').value = '';
-    } else {
-        alert('Please enter a programming skill.');
-    }
-}
-
-function addHardwareSkill() {
-    const skill = document.getElementById('custom-hardware-skill').value;
-    if (skill) {
-        const list = document.getElementById('hardware-skills');
-        const label = document.createElement('label');
-        label.innerHTML = `<input type="checkbox" value="${skill}"> ${skill}`;
-        list.appendChild(label);
-        document.getElementById('custom-hardware-skill').value = '';
-    } else {
-        alert('Please enter a hardware skill.');
-    }
-}
+const educationItems=[];const projectItems=[];let lastResume=null;
+const ACTION_VERBS=['Built','Developed','Created','Improved','Automated','Designed','Implemented','Reduced','Increased','Led','Delivered','Optimized','Engineered','Launched','Managed','Analyzed','Tested','Deployed','Integrated','Achieved'];
+const KEYWORDS=['Python','JavaScript','TypeScript','Java','C++','C#','Go','PHP','Ruby','HTML','CSS','React','Angular','Vue','Node.js','Express','Django','Flask','Spring','SQL','MySQL','PostgreSQL','MongoDB','Firebase','Supabase','REST API','GraphQL','Git','GitHub','Docker','Kubernetes','AWS','Azure','GCP','Linux','Machine Learning','Deep Learning','Data Analysis','Pandas','NumPy','scikit-learn','TensorFlow','PyTorch','Excel','Power BI','Tableau','Figma','UI Design','UX Design','Testing','Selenium','Agile','Scrum','Communication','Teamwork','Problem Solving','Data Structures','Algorithms','OOP','DBMS','Operating Systems','Computer Networks','Embedded Systems','Networking','Vercel','Jupyter Notebook','Artificial Intelligence','NLP','Computer Vision','Android','Flutter','React Native','WordPress','SEO','Digital Marketing','Sales','Customer Support'];
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function val(id){const e=document.getElementById(id);return e?e.value.trim():''}
+function lines(s){return String(s||'').split(/\n+/).map(x=>x.replace(/^[-•*]\s*/,'').trim()).filter(Boolean)}
+function addEducation(){const item={type:val('education-type'),details:val('education-details'),gpa:val('gpa'),start:val('education-start'),end:val('education-end')};if(!item.details){alert('Please enter education details.');return}educationItems.push(item);renderEducation()}
+function renderEducation(){document.getElementById('education-list').innerHTML=educationItems.map(e=>`<div><strong>${esc(e.type)}</strong> - ${esc(e.details)}${e.gpa?' | GPA: '+esc(e.gpa):''}${(e.start||e.end)?' | '+esc(e.start)+' - '+esc(e.end||'Present'):''}</div>`).join('')}
+function addProject(){const p={title:val('project-title'),description:val('project-description'),duration:val('project-duration')};if(!p.title||!p.description){alert('Please fill project title and description.');return}projectItems.push(p);document.getElementById('project-list').innerHTML=projectItems.map(x=>`<div class="project-item"><h4>${esc(x.title)}</h4>${lines(x.description).map(l=>`<p>• ${esc(l)}</p>`).join('')}${x.duration?`<p><strong>Duration:</strong> ${esc(x.duration)}</p>`:''}</div>`).join('');['project-title','project-description','project-duration'].forEach(id=>document.getElementById(id).value='')}
+function addSkill(listId,inputId){const skill=val(inputId);if(!skill){alert('Please enter a skill.');return}addSkillValue(listId,skill);document.getElementById(inputId).value=''}
+function addSkillValue(listId,skill){const list=document.getElementById(listId);const existing=[...list.querySelectorAll('input')].find(i=>i.value.toLowerCase()===skill.toLowerCase());if(existing){existing.checked=true;return}const label=document.createElement('label');const cb=document.createElement('input');cb.type='checkbox';cb.value=skill;cb.checked=true;label.appendChild(cb);label.appendChild(document.createTextNode(' '+skill));list.appendChild(label)}
+function addProgrammingSkill(){addSkill('programming-skills','custom-programming-skill')}
+function addHardwareSkill(){addSkill('hardware-skills','custom-hardware-skill')}
+function collect(){const skills=[...document.querySelectorAll('#programming-skills input:checked,#hardware-skills input:checked')].map(i=>i.value);return{template:val('template-type')||'ATS',name:val('name'),phone:val('phone'),email:val('email'),address:val('address'),github:val('github'),linkedin:val('linkedin'),summary:val('summary'),employment:val('employment'),employmentStart:val('employment-start'),employmentEnd:val('employment-end'),certifications:lines(val('certifications')),skills,education:[...educationItems],projects:[...projectItems]}}
+function resumeText(d){return[d.name,d.summary,d.employment,d.skills.join(' '),d.certifications.join(' '),d.education.map(e=>e.type+' '+e.details).join(' '),d.projects.map(p=>p.title+' '+p.description).join(' ')].join(' ').toLowerCase()}
+function checkKeywords(){const jd=val('job-description');const box=document.getElementById('missing-keywords');if(!jd){box.innerHTML='<div class="warning">Paste a job description first.</div>';return}const jdLow=' '+jd.toLowerCase()+' ';const text=resumeText(collect());const inJd=KEYWORDS.filter(k=>jdLow.includes(k.toLowerCase()));const missing=inJd.filter(k=>!text.includes(k.toLowerCase()));const found=inJd.filter(k=>text.includes(k.toLowerCase()));if(!inJd.length){box.innerHTML='<div class="warning">No known skill keywords found in this job description. Try pasting the full job description.</div>';return}box.innerHTML=(found.length?`<div class="good">Already in your resume: ${found.map(esc).join(', ')}</div>`:'')+(missing.length?`<p><strong>Missing keywords</strong> (add only if you truly know them):</p>`+missing.map(k=>`<span class="keyword-chip">${esc(k)}<button type="button" onclick="addMissingKeyword('${esc(k).replace(/'/g,"\\'")}')">+ Add</button></span>`).join(''):'<div class="good">No missing keywords from this job description. Good!</div>')}
+function addMissingKeyword(k){addSkillValue('programming-skills',k);checkKeywords()}
+function bulletIssues(){const all=[...lines(val('employment')),...lines(val('project-description')),...projectItems.flatMap(p=>lines(p.description))];return all.map(b=>{const first=b.split(/\s+/)[0].replace(/[^A-Za-z]/g,'');const hasVerb=ACTION_VERBS.some(v=>v.toLowerCase()===first.toLowerCase());const hasNumber=/\d/.test(b);return{b,hasVerb,hasNumber}}).filter(x=>!x.hasVerb||!x.hasNumber)}
+function checkBullets(){const box=document.getElementById('bullet-warnings');const issues=bulletIssues();if(!lines(val('employment')).length&&!lines(val('project-description')).length&&!projectItems.length){box.innerHTML='<div class="warning">Write Experience or Project bullets first, then check.</div>';return}box.innerHTML=issues.length?issues.map(x=>`<div class="warning">“${esc(x.b)}” — ${!x.hasVerb?'start with an action verb (Built, Developed, Improved). ':''}${!x.hasNumber?'add a number (users, %, hours, projects).':''}</div>`).join(''):'<div class="good">All bullets start with an action verb and have a number. Good!</div>'}
+function improveLine(b){const first=b.split(/\s+/)[0].replace(/[^A-Za-z]/g,'');if(ACTION_VERBS.some(v=>v.toLowerCase()===first.toLowerCase()))return b;const clean=b.charAt(0).toLowerCase()+b.slice(1);return 'Built '+clean}
+function improveBullets(){['employment','project-description'].forEach(id=>{const e=document.getElementById(id);if(e&&e.value.trim())e.value=lines(e.value).map(improveLine).join('\n')});checkBullets()}
+function section(title,inner){return inner?`<h3>${title}</h3>${inner}`:''}
+function generateResume(){const d=collect();lastResume=d;const contact=[d.phone,d.email,d.address,d.linkedin,d.github].filter(Boolean).map(esc).join(' | ');const cls=d.template==='Template1'?'template1':d.template==='Template2'?'template2':'ats';const empLines=lines(d.employment);const exp=empLines.length?((d.employmentStart||d.employmentEnd)?`<p><strong>${esc(d.employmentStart)} - ${esc(d.employmentEnd||'Present')}</strong></p>`:'')+`<ul>${empLines.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:'';
+const proj=d.projects.length?d.projects.map(p=>`<p><strong>${esc(p.title)}</strong>${p.duration?' ('+esc(p.duration)+')':''}</p><ul>${lines(p.description).map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`).join(''):'';
+const edu=d.education.length?d.education.map(e=>`<p><strong>${esc(e.type)}</strong> - ${esc(e.details)}${e.gpa?' | GPA: '+esc(e.gpa):''}${(e.start||e.end)?' | '+esc(e.start)+' - '+esc(e.end||'Present'):''}</p>`).join(''):'';
+document.getElementById('resume-output').innerHTML=`<div class="ats-resume ${cls}">${d.name?`<h2>${esc(d.name)}</h2>`:''}${contact?`<p class="contact">${contact}</p>`:''}${section('Professional Summary',d.summary?`<p>${esc(d.summary)}</p>`:'')}${section('Skills',d.skills.length?`<p>${d.skills.map(esc).join(', ')}</p>`:'')}${section('Experience',exp)}${section('Projects',proj)}${section('Education',edu)}${section('Certifications',d.certifications.length?`<ul>${d.certifications.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>`:'')}</div>`;
+document.getElementById('download-btn').style.display='block';document.getElementById('resume-output').scrollIntoView({behavior:'smooth'})}
+function downloadResume(){if(!lastResume)generateResume();const d=lastResume;const JsPDF=(window.jspdf&&window.jspdf.jsPDF);if(!JsPDF){alert('PDF library loading. Please try again in a few seconds.');return}const doc=new JsPDF({unit:'pt',format:'a4'});const W=595,M=48;let y=54;const need=h=>{if(y+h>800){doc.addPage();y=54}};const text=(s,size,bold,gap)=>{doc.setFont('helvetica',bold?'bold':'normal');doc.setFontSize(size);doc.splitTextToSize(String(s),W-2*M).forEach(l=>{need(size+4);doc.text(l,M,y);y+=size+4});y+=gap||4};const head=t=>{need(30);y+=8;doc.setFont('helvetica','bold');doc.setFontSize(12);doc.text(t.toUpperCase(),M,y);y+=5;doc.setDrawColor(18,35,63);doc.line(M,y,W-M,y);y+=16};const bullet=s=>{doc.setFont('helvetica','normal');doc.setFontSize(10.5);doc.splitTextToSize(String(s),W-2*M-14).forEach((l,i)=>{need(15);doc.text((i===0?'- ':'  ')+l,M,y);y+=14});y+=2};
+if(d.name)text(d.name,20,true,2);const contact=[d.phone,d.email,d.address,d.linkedin,d.github].filter(Boolean).join(' | ');if(contact)text(contact,10,false,6);
+if(d.summary){head('Professional Summary');text(d.summary,10.5,false,4)}
+if(d.skills.length){head('Skills');text(d.skills.join(', '),10.5,false,4)}
+if(lines(d.employment).length){head('Experience');if(d.employmentStart||d.employmentEnd)text(d.employmentStart+' - '+(d.employmentEnd||'Present'),10.5,true,2);lines(d.employment).forEach(bullet)}
+if(d.projects.length){head('Projects');d.projects.forEach(p=>{text(p.title+(p.duration?' ('+p.duration+')':''),11,true,1);lines(p.description).forEach(bullet)})}
+if(d.education.length){head('Education');d.education.forEach(e=>text(e.type+' - '+e.details+(e.gpa?' | GPA: '+e.gpa:'')+((e.start||e.end)?' | '+e.start+' - '+(e.end||'Present'):''),10.5,false,3))}
+if(d.certifications.length){head('Certifications');d.certifications.forEach(bullet)}
+doc.save(((d.name||'resume').replace(/[^\w-]+/g,'-')||'resume')+'.pdf')}

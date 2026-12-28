@@ -1,210 +1,32 @@
-body {
-    font-family: Arial, sans-serif;
-    background-color: #f9f9f9;
-    line-height: 1.6;
-    margin: 0;
-    padding: 0;
-}
-
-.container {
-    width: 80%;
-    margin: 20px auto;
-    padding: 20px;
-    background-color: #ffffff;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-    border-radius: 8px;
-}
-
-h1 {
-    text-align: center;
-    margin-bottom: 20px;
-    font-size: 2em;
-    color: #333;
-}
-
-.form-group {
-    margin-bottom: 15px;
-}
-
-.form-group label {
-    display: block;
-    font-weight: bold;
-    margin-bottom: 5px;
-}
-
-.form-group input[type="text"],
-.form-group input[type="email"],
-.form-group input[type="tel"],
-.form-group input[type="file"],
-.form-group input[type="date"],
-.form-group input[type="url"],
-.form-group textarea,
-.form-group select {
-    width: 100%;
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    box-sizing: border-box;
-    font-size: 1em;
-}
-
-button {
-    padding: 10px 15px;
-    background-color: #007bff;
-    color: white;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    font-size: 1em;
-    margin-top: 20px;
-}
-
-button:hover {
-    background-color: #0056b3;
-}
-
-.resume-output {
-    border: 1px solid #ddd;
-    padding: 20px;
-    margin-top: 20px;
-    background-color: #fff;
-}
-
-.header1 {
-    display: flex;
-    align-items: flex-start;
-    margin-bottom: 20px;
-}
-
-.header1 img {
-    width: 200px;
-    height: 200px;
-    border-radius: 50%;
-    object-fit: cover;
-}
-
-.header2 {
-    display: flex;
-    align-items: flex-start;
-    margin-bottom: 20px;
-}
-
-.header2 img {
-    width: 200px;
-    height: 200px;
-    border-radius: 50%;
-    object-fit: cover;
-}
-
-.name {
-    flex-grow: 1;
-    margin-right: 20px;
-}
-
-.name h2 {
-    margin: 0;
-    font-size: 1.8em;
-    color: #333;
-}
-
-.name p {
-    margin: 5px 0;
-    font-size: 1em;
-    display: flex;
-    align-items: center;
-    color: #555;
-}
-
-.name p i {
-    margin-right: 10px;
-    color: #007bff;
-}
-
-.contact-info {
-    flex: 1;
-}
-
-.contact-info h2 {
-    margin: 0;
-    font-size: 1.8em;
-}
-
-.contact-info p {
-    margin: 5px 0;
-}
-
-.section-title1 {
-    background-color: #f4f4f4;
-    padding: 10px;
-    margin-top: 20px;
-    margin-bottom: 10px;
-    font-weight: bold;
-    font-size: 1.2em;
-    border-left: 4px solid #007bff;
-}
-
-.section-title2 {
-    background-color: transparent;
-    padding: 10px;
-    margin-top: 20px;
-    margin-bottom: 10px;
-    font-weight: bold;
-    font-size: 1.2em;
-}
-
-.skills-list {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-}
-
-.skills-list label {
-    width: 30%;
-    display: flex;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 10px;
-}
-
-table, th, td {
-    border: 1px solid #ddd;
-}
-
-th, td {
-    padding: 10px;
-    text-align: left;
-}
-
-ul.skills-list {
-    list-style-type: none;
-    padding: 0;
-}
-
-ul.skills-list li {
-    display: inline-block;
-    width: 30%;
-    margin-bottom: 10px;
-}
-
-.project-list {
-    margin-top: 20px;
-}
-
-.project-list .project-item {
-    border: 1px solid #ddd;
-    padding: 10px;
-    margin-bottom: 10px;
-    background-color: #f4f4f4;
-}
-
-.project-list .project-item h4 {
-    margin: 0;
-    font-size: 1.2em;
-}
-
-.project-list .project-item p {
-    margin: 5px 0;
-}
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:linear-gradient(160deg,#0b1628,#12233f 55%,#1a2f52);line-height:1.6;margin:0;padding:16px;color:#17233a}
+.container{max-width:920px;width:100%;margin:12px auto;padding:26px;background:#fffdf7;box-shadow:0 18px 50px rgba(0,0,0,.35);border-radius:18px;border-top:6px solid #d4af37}
+h1{text-align:center;margin:0 0 4px;font-size:2em;color:#12233f}
+.subtitle{text-align:center;color:#6b5a1e;margin:0 0 20px;font-size:.95em}
+.form-group{margin-bottom:15px}
+.form-group label{display:block;font-weight:bold;margin-bottom:5px}
+.form-group input,.form-group textarea,.form-group select,#job-description{width:100%;padding:11px;border:1px solid #c9c2ad;border-radius:8px;font-size:16px;background:#fff}
+button{padding:11px 16px;background:#12233f;color:#f5d67b;border:1px solid #d4af37;border-radius:8px;cursor:pointer;font-size:1em;margin:10px 8px 14px 0;font-weight:bold}
+button:hover{background:#1c355e}
+.helper-box{background:#f7f1e3;border:1px solid #d4af37;border-radius:14px;padding:16px;margin:18px 0}
+.helper-box h3{margin:0 0 8px;color:#12233f}
+.verbs{color:#555}
+.warning{background:#fff3cd;border-left:4px solid #f5a623;padding:8px 12px;margin:8px 0;border-radius:6px}
+.good{background:#e6f4ea;border-left:4px solid #2e7d32;padding:8px 12px;margin:8px 0;border-radius:6px}
+.keyword-chip{display:inline-block;background:#12233f;color:#fff;border-radius:999px;padding:6px 10px;margin:5px;font-size:.92em}
+.keyword-chip button{margin:0 0 0 8px;padding:2px 9px;font-size:.85em;background:#d4af37;color:#12233f;border:none}
+.skills-list{display:flex;flex-wrap:wrap;gap:10px 18px;margin-bottom:10px}
+.skills-list label{font-weight:normal;display:flex;gap:6px;align-items:center}
+.resume-output{border:1px solid #ddd;padding:28px;margin-top:20px;background:#fff;color:#111}
+.resume-output:empty{display:none}
+.ats-resume{max-width:760px;margin:0 auto;font-family:Arial,Helvetica,sans-serif}
+.ats-resume h2{margin:0;font-size:26px;color:#111}
+.ats-resume .contact{margin:6px 0 14px;color:#333;word-break:break-word}
+.ats-resume h3{font-size:15px;letter-spacing:.06em;text-transform:uppercase;border-bottom:1.5px solid #12233f;padding-bottom:4px;margin:20px 0 8px;color:#12233f}
+.template1 h3{border-bottom-color:#007bff;color:#007bff}
+.template2 h3{border-bottom-color:#d4af37;color:#8a6d1a}
+.ats-resume p,.ats-resume li{font-size:14.5px}
+.ats-resume ul{margin:6px 0;padding-left:20px}
+.project-item{border:1px solid #e3dcc3;padding:10px;margin-bottom:10px;background:#fffdf7;border-radius:8px}
+.education-list div{padding:6px 0;border-bottom:1px dashed #ddd}
+@media(max-width:640px){body{padding:8px}.container{padding:16px;border-radius:14px}h1{font-size:1.6em}button{width:100%;margin-right:0}.resume-output{padding:16px}.keyword-chip button{width:auto}}
