@@ -1,57 +1,40 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login & Register</title>
-    <meta name="description" content="ResumeBuilder collects your details, generates a formatted resume, and lets you preview and download it as a PDF.">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="ResumeBuilder">
-    <meta property="og:description" content="ResumeBuilder collects your details, generates a formatted resume, and lets you preview and download it as a PDF.">
-    <meta property="og:url" content="https://resumebuilder-silk.vercel.app/">
-    <meta property="og:image" content="https://resumebuilder-silk.vercel.app/og-image.png">
-    <meta property="og:image:width" content="1280">
-    <meta property="og:image:height" content="800">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="ResumeBuilder">
-    <meta name="twitter:description" content="ResumeBuilder collects your details, generates a formatted resume, and lets you preview and download it as a PDF.">
-    <meta name="twitter:image" content="https://resumebuilder-silk.vercel.app/og-image.png">
-    <link rel="stylesheet" href="login.css">
-</head>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ResumeBuilder — Build a clean ATS resume</title>
+<meta name="description" content="Build a single-column ATS-friendly resume with live preview, job-description keyword check, bullet helper and clean text PDF download.">
+<meta property="og:type" content="website"><meta property="og:title" content="ResumeBuilder">
+<meta property="og:description" content="Build a clean ATS resume with live preview and PDF download.">
+<meta property="og:url" content="https://resumebuilder-silk.vercel.app/">
+<meta property="og:image" content="https://resumebuilder-silk.vercel.app/og-image.png">
+<meta property="og:image:width" content="1280"><meta property="og:image:height" content="800">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ResumeBuilder">
+<meta name="twitter:description" content="Build a clean ATS resume with live preview and PDF download.">
+<meta name="twitter:image" content="https://resumebuilder-silk.vercel.app/og-image.png">
+<link rel="stylesheet" href="login.css"></head>
 <body>
-    <div class="container">
-        <div class="form-container">
-            <!-- Login Form -->
-            <form id="loginForm" class="form" style="display: none;">
-                <h2>Login</h2>
-                <label for="login_email">Email:</label>
-                <input type="email" id="login_email" name="email" required>
-                <label for="login_password">Password:</label>
-                <input type="password" id="login_password" name="password" required>
-                <button type="submit">Login</button>
-                <p id="loginMessage"></p>
-                <p class="toggle-form">Don't have an account? <a href="#" id="showRegister">Register here</a></p>
-            </form>
-
-            <!-- Register Form -->
-            <form id="registerForm" class="form">
-                <h2>Register</h2>
-                <label for="email">Email:</label>
-                <input type="email" id="email" name="email" required>
-                <label for="password">Password:</label>
-                <input type="password" id="password" name="password" required>
-                <label for="confirm_password">Confirm Password:</label>
-                <input type="password" id="confirm_password" name="confirm_password" required>
-                <label for="otp">OTP:</label>
-                <input type="text" id="otp" name="otp">
-                <button type="button" id="getOtpBtn">Get OTP</button>
-                <button type="submit">Register</button>
-                <p id="message"></p>
-                <p class="toggle-form">Already have an account? <a href="#" id="showLogin">Login here</a></p>
-            </form>
-        </div>
-    </div>
-
-    <script src="login.js"></script>
-</body>
-</html>
+<header class="topbar"><div class="logo">Resume<span>Builder</span></div><div class="badge">ATS-friendly · Free</div></header>
+<main class="container">
+<section class="hero">
+<h1>Your resume,<br>clean and <em>job-ready.</em></h1>
+<p>Fill simple sections, watch your resume build live, check missing job keywords, and download a clean PDF that recruiters and ATS software can read easily.</p>
+<div class="chips"><span class="chip">✓ Single-column ATS template</span><span class="chip">✓ Live preview</span><span class="chip">✓ Missing keyword check</span><span class="chip">✓ Clean text PDF</span></div>
+<div class="mini"><strong>How it works</strong><br>1. Create account &nbsp;→&nbsp; 2. Fill your details &nbsp;→&nbsp; 3. Download PDF</div>
+</section>
+<section class="form-container">
+<form id="loginForm" class="form" style="display:none">
+<h2>Welcome back</h2><p class="sub">Login to continue building your resume.</p>
+<label for="login_email">Email</label><input type="email" id="login_email" required placeholder="you@example.com">
+<label for="login_password">Password</label><input type="password" id="login_password" required placeholder="Your password">
+<button type="submit">Login &amp; build resume →</button><p id="loginMessage"></p>
+<p class="toggle-form">New here? <a href="#" id="showRegister">Create account</a></p></form>
+<form id="registerForm" class="form">
+<h2>Create account</h2><p class="sub">Start your resume in one minute.</p>
+<label for="email">Email</label><input type="email" id="email" required placeholder="you@example.com">
+<label for="password">Password</label><input type="password" id="password" required placeholder="Create a password">
+<label for="confirm_password">Confirm password</label><input type="password" id="confirm_password" required placeholder="Repeat password">
+<label for="otp">OTP</label><input type="text" id="otp" placeholder="Enter OTP">
+<button type="button" id="getOtpBtn">Get OTP</button>
+<button type="submit">Register →</button><p id="message"></p>
+<p class="toggle-form">Already have an account? <a href="#" id="showLogin">Login here</a></p></form>
+</section></main>
+<script src="login.js"></script></body></html>

@@ -1,32 +1,39 @@
-*{box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:linear-gradient(160deg,#0b1628,#12233f 55%,#1a2f52);line-height:1.6;margin:0;padding:16px;color:#17233a}
-.container{max-width:920px;width:100%;margin:12px auto;padding:26px;background:#fffdf7;box-shadow:0 18px 50px rgba(0,0,0,.35);border-radius:18px;border-top:6px solid #d4af37}
-h1{text-align:center;margin:0 0 4px;font-size:2em;color:#12233f}
-.subtitle{text-align:center;color:#6b5a1e;margin:0 0 20px;font-size:.95em}
-.form-group{margin-bottom:15px}
-.form-group label{display:block;font-weight:bold;margin-bottom:5px}
-.form-group input,.form-group textarea,.form-group select,#job-description{width:100%;padding:11px;border:1px solid #c9c2ad;border-radius:8px;font-size:16px;background:#fff}
-button{padding:11px 16px;background:#12233f;color:#f5d67b;border:1px solid #d4af37;border-radius:8px;cursor:pointer;font-size:1em;margin:10px 8px 14px 0;font-weight:bold}
-button:hover{background:#1c355e}
-.helper-box{background:#f7f1e3;border:1px solid #d4af37;border-radius:14px;padding:16px;margin:18px 0}
-.helper-box h3{margin:0 0 8px;color:#12233f}
-.verbs{color:#555}
-.warning{background:#fff3cd;border-left:4px solid #f5a623;padding:8px 12px;margin:8px 0;border-radius:6px}
-.good{background:#e6f4ea;border-left:4px solid #2e7d32;padding:8px 12px;margin:8px 0;border-radius:6px}
-.keyword-chip{display:inline-block;background:#12233f;color:#fff;border-radius:999px;padding:6px 10px;margin:5px;font-size:.92em}
-.keyword-chip button{margin:0 0 0 8px;padding:2px 9px;font-size:.85em;background:#d4af37;color:#12233f;border:none}
-.skills-list{display:flex;flex-wrap:wrap;gap:10px 18px;margin-bottom:10px}
-.skills-list label{font-weight:normal;display:flex;gap:6px;align-items:center}
-.resume-output{border:1px solid #ddd;padding:28px;margin-top:20px;background:#fff;color:#111}
-.resume-output:empty{display:none}
-.ats-resume{max-width:760px;margin:0 auto;font-family:Arial,Helvetica,sans-serif}
-.ats-resume h2{margin:0;font-size:26px;color:#111}
-.ats-resume .contact{margin:6px 0 14px;color:#333;word-break:break-word}
-.ats-resume h3{font-size:15px;letter-spacing:.06em;text-transform:uppercase;border-bottom:1.5px solid #12233f;padding-bottom:4px;margin:20px 0 8px;color:#12233f}
-.template1 h3{border-bottom-color:#007bff;color:#007bff}
-.template2 h3{border-bottom-color:#d4af37;color:#8a6d1a}
-.ats-resume p,.ats-resume li{font-size:14.5px}
-.ats-resume ul{margin:6px 0;padding-left:20px}
-.project-item{border:1px solid #e3dcc3;padding:10px;margin-bottom:10px;background:#fffdf7;border-radius:8px}
-.education-list div{padding:6px 0;border-bottom:1px dashed #ddd}
-@media(max-width:640px){body{padding:8px}.container{padding:16px;border-radius:14px}h1{font-size:1.6em}button{width:100%;margin-right:0}.resume-output{padding:16px}.keyword-chip button{width:auto}}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#fffaf2;color:#173a36;line-height:1.55}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,250,242,.94);backdrop-filter:blur(8px);border-bottom:1px solid #ccfbf1}
+.topbar-in{max-width:1280px;margin:auto;padding:14px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{font-weight:900;font-size:22px;color:#0f766e}.logo span{color:#ff6b57}.top-actions{display:flex;gap:10px}
+.layout{max-width:1280px;margin:auto;padding:26px 24px 70px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(360px,.95fr);gap:28px;align-items:start}
+.hero h1{font-size:40px;margin:4px 0 8px;color:#134e4a}.hero p{color:#52706b;margin:0 0 20px}
+.card{background:#fff;border:1px solid #d7ece9;border-radius:24px;padding:24px;margin-bottom:20px;box-shadow:0 10px 28px rgba(19,78,74,.07)}
+.card h2{margin:0 0 16px;font-size:21px;color:#134e4a;display:flex;align-items:center;gap:10px}
+.step{background:#ff6b57;color:#fff;width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:15px;flex:none}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.form-group{margin-bottom:14px}
+label{display:block;font-weight:700;margin-bottom:6px;font-size:14px}
+input,textarea,select{width:100%;padding:12px 13px;border:2px solid #d7ece9;border-radius:14px;font-size:16px;background:#fffdf8;font-family:inherit}
+input:focus,textarea:focus,select:focus{outline:none;border-color:#14b8a6;box-shadow:0 0 0 4px #ccfbf1}
+button{padding:12px 18px;border:0;border-radius:14px;background:#0f766e;color:#fff;font-weight:800;cursor:pointer;font-size:15px;margin:6px 8px 6px 0}
+button:hover{background:#115e59}.btn-coral{background:#ff6b57}.btn-coral:hover{background:#e8503d}
+.btn-ghost{background:#fff;color:#0f766e;border:2px solid #5eead4}.btn-ghost:hover{background:#f0fdfa}
+.helper{background:#f0fdfa;border:1px solid #99f6e4;border-radius:18px;padding:16px;margin-top:14px}
+.helper h3{margin:0 0 8px;color:#115e59}.verbs{color:#52706b}
+.warning{background:#fff7ed;border-left:5px solid #ff6b57;padding:9px 12px;margin:8px 0;border-radius:10px}
+.good{background:#ecfdf5;border-left:5px solid #10b981;padding:9px 12px;margin:8px 0;border-radius:10px}
+.keyword-chip{display:inline-flex;align-items:center;gap:8px;background:#134e4a;color:#fff;border-radius:999px;padding:6px 8px 6px 13px;margin:5px;font-size:14px}
+.keyword-chip button{margin:0;padding:3px 10px;background:#ff6b57;font-size:13px;border-radius:999px}
+.skills-list{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:12px}
+.skills-list label{font-weight:600;display:inline-flex;gap:7px;align-items:center;background:#f0fdfa;border:1px solid #99f6e4;padding:8px 12px;border-radius:999px;cursor:pointer;margin:0}
+.skills-list input{width:auto;accent-color:#0f766e}
+.project-item,.education-list div{background:#fffaf2;border:1px solid #fde68a;border-radius:14px;padding:12px;margin:8px 0}
+.preview-wrap{position:sticky;top:82px}
+.preview-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.preview-head h2{margin:0;color:#134e4a}.live-dot{color:#059669;font-weight:800;font-size:13px}
+.resume-output{background:#fff;border-radius:8px;box-shadow:0 24px 60px rgba(19,78,74,.16);padding:36px;min-height:640px;color:#111}
+.placeholder{color:#94a3a0;text-align:center;padding:90px 20px}
+.ats-resume{font-family:Arial,Helvetica,sans-serif}.ats-resume h2{margin:0;font-size:27px;color:#134e4a}
+.ats-resume .contact{margin:6px 0 16px;color:#475569;word-break:break-word;font-size:13.5px}
+.ats-resume h3{font-size:14px;letter-spacing:.07em;text-transform:uppercase;border-bottom:2px solid #0f766e;padding-bottom:4px;margin:20px 0 8px;color:#0f766e}
+.template1 h2{color:#7c3aed}.template1 h3{border-color:#7c3aed;color:#7c3aed}
+.template2 h2{color:#ff6b57}.template2 h3{border-color:#ff6b57;color:#e8503d}
+.ats-resume p,.ats-resume li{font-size:14.5px}.ats-resume ul{margin:6px 0;padding-left:20px}
+@media(max-width:960px){.layout{grid-template-columns:1fr;padding:18px 16px 50px}.preview-wrap{position:static}.hero h1{font-size:32px}}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}.card{padding:18px;border-radius:20px}.resume-output{padding:22px;min-height:420px}button{width:100%;margin-right:0}.keyword-chip button{width:auto}.top-actions button{width:auto;padding:10px 12px}}
