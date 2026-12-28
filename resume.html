@@ -8,7 +8,8 @@
 <div class="top-actions"><button type="button" class="btn-ghost" onclick="generateResume()">Preview</button>
 <button type="button" class="btn-coral" onclick="downloadResume()">Download PDF</button></div></div></header>
 <main class="layout">
-<section>
+<section class="frame frame-data" aria-label="Enter your data">
+<div class="frame-head frame-head-data"><span class="frame-icon">✎</span><div><h2>Enter your data</h2><p>Fill your details in this frame</p></div></div>
 <div class="hero"><h1>Build your resume</h1><p>Fill the sections on the left. Your resume updates live on the right — clean, single-column and ATS-friendly by default.</p><button type="button" class="btn-coral" onclick="loadSampleResume()">Load sample resume</button></div>
 
 <div class="card"><h2><span class="step">1</span> Personal details</h2>
@@ -88,8 +89,8 @@
 <button type="button" id="download-btn" class="btn-coral" onclick="downloadResume()">Download PDF (clean text)</button></div>
 </section>
 
-<aside class="preview-wrap"><div class="preview-head"><h2>Live preview</h2><span class="live-dot">● LIVE</span></div>
-<div id="resume-output" class="resume-output"><div class="placeholder"><h3>Your resume will appear here</h3><p>Start typing your name on the left.</p></div></div></aside>
+<aside class="frame frame-preview preview-wrap" aria-label="Resume preview"><div class="frame-head frame-head-preview"><span class="frame-icon">▤</span><div><h2>Resume preview</h2><p>Your resume updates live in this frame</p></div><span class="live-dot">● LIVE</span></div><div class="preview-head" hidden><h2>Live preview</h2></div>
+<div class="preview-scroll"><div id="resume-output" class="resume-output"><div class="placeholder"><h3>Your resume will appear here</h3><p>Start typing your name in the Enter your data frame.</p></div></div></div></aside>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="resume.js"></script></body></html>

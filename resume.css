@@ -37,3 +37,22 @@ button:hover{background:#115e59}.btn-coral{background:#ff6b57}.btn-coral:hover{b
 .ats-resume p,.ats-resume li{font-size:14.5px}.ats-resume ul{margin:6px 0;padding-left:20px}
 @media(max-width:960px){.layout{grid-template-columns:1fr;padding:18px 16px 50px}.preview-wrap{position:static}.hero h1{font-size:32px}}
 @media(max-width:560px){.grid2{grid-template-columns:1fr}.card{padding:18px;border-radius:20px}.resume-output{padding:22px;min-height:420px}button{width:100%;margin-right:0}.keyword-chip button{width:auto}.top-actions button{width:auto;padding:10px 12px}}
+
+/* Two clear frames */
+.layout{max-width:1440px;gap:24px}
+.frame{border-radius:28px;padding:22px;min-width:0}
+.frame-data{background:#f0fdfa;border:3px solid #14b8a6;box-shadow:0 18px 44px rgba(15,118,110,.14)}
+.frame-preview{background:#fff1ec;border:3px solid #ff6b57;box-shadow:0 18px 44px rgba(255,107,87,.18);position:sticky;top:82px}
+.frame-head{display:flex;align-items:center;gap:14px;padding:6px 4px 18px;margin-bottom:20px;border-bottom:2px dashed #99f6e4}
+.frame-head-preview{border-bottom-color:#fec9bf}
+.frame-head h2{margin:0;font-size:27px;color:#134e4a}
+.frame-head-preview h2{color:#c2410c}
+.frame-head p{margin:2px 0 0;color:#52706b;font-size:14.5px}
+.frame-head .live-dot{margin-left:auto}
+.frame-icon{width:48px;height:48px;flex:none;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff;background:#0f766e}
+.frame-head-preview .frame-icon{background:#ff6b57}
+.frame-data .card:last-child{margin-bottom:0}
+.preview-scroll{overflow-y:auto;max-height:calc(100vh - 230px);border-radius:10px;padding:4px;scrollbar-color:#ff6b57 #ffe4dc}
+.resume-output{aspect-ratio:210/297;min-height:0;border:1px solid #e7e5e4;box-shadow:0 16px 40px rgba(0,0,0,.16)}
+@media(max-width:960px){.frame-preview{position:static}.preview-scroll{max-height:80vh}.frame{padding:16px;border-radius:24px}.frame-head h2{font-size:23px}}
+@media(max-width:560px){.frame{padding:13px}.frame-icon{width:42px;height:42px}.resume-output{aspect-ratio:auto;min-height:520px}}
