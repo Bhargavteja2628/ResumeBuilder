@@ -143,7 +143,7 @@ html[data-theme="dark"] #message.msg-info,html[data-theme="dark"] #loginMessage.
 .otp-box{margin:12px 0;padding:12px 14px;border-radius:16px;text-align:center;background:linear-gradient(160deg,#fffbeb,#fef3c7);border:2px solid #f59e0b;box-shadow:0 12px 28px rgba(217,119,6,.22)}
 .otp-box[hidden]{display:none}
 .otp-label{display:block;font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#92400e}
-.otp-row{display:flex;align-items:center;justify-content:center;gap:10px;margin:4px 0}.otp-code{display:inline-block;font-size:20px;font-weight:900;letter-spacing:.18em;color:#78350f}.copy-otp-btn{width:auto;margin:0;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:800;background:#fff;color:#92400e;border:1.5px solid #f59e0b;box-shadow:none;cursor:pointer}.copy-otp-btn:hover{background:#fef3c7}
+.otp-row{display:flex;align-items:center;justify-content:center;gap:10px;margin:4px 0}.otp-code{display:inline-block;font-size:15px;font-weight:900;letter-spacing:.14em;color:#78350f}.copy-otp-btn{width:auto;margin:0;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:800;background:#fff;color:#92400e;border:1.5px solid #f59e0b;box-shadow:none;cursor:pointer}.copy-otp-btn:hover{background:#fef3c7}
 .otp-note{display:block;font-size:13.5px;font-weight:700;color:#92400e}
 html[data-theme="dark"] .otp-box{background:linear-gradient(160deg,rgba(146,64,14,.65),rgba(69,26,3,.85));border-color:#fbbf24;box-shadow:0 14px 32px rgba(0,0,0,.5)}
 html[data-theme="dark"] .otp-label{color:#fde68a}
@@ -151,3 +151,10 @@ html[data-theme="dark"] .otp-code{color:#fffbeb}
 html[data-theme="dark"] .otp-note{color:#fef3c7}
 
 html[data-theme="dark"] .copy-otp-btn{background:rgba(69,26,3,.9);color:#fde68a;border-color:#fbbf24}html[data-theme="dark"] .copy-otp-btn:hover{background:rgba(146,64,14,.9)}
+
+.otp-timer{display:block;font-size:13px;font-weight:900;letter-spacing:.08em;color:#b45309;margin:2px 0}
+.otp-box.expired .otp-code{opacity:.45;text-decoration:line-through}
+.otp-box.expired .otp-timer{color:#dc2626}
+html[data-theme="dark"] .otp-timer{color:#fcd34d}
+html[data-theme="dark"] .otp-box.expired .otp-timer{color:#fca5a5}
+.copy-otp-btn:disabled{opacity:.5;cursor:not-allowed}

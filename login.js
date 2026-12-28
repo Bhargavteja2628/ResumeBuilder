@@ -24,6 +24,41 @@ function normEmail(v) { return (v || '').trim().toLowerCase(); }
 function generateOtp() {
     return Math.floor(100000 + Math.random() * 900000).toString();
 }
+var OTP_SECONDS = 30;
+var otpTimerId = null;
+function formatOtpTime(s) { return '00:' + (s < 10 ? '0' : '') + s; }
+function stopOtpTimer() { if (otpTimerId) { clearInterval(otpTimerId); otpTimerId = null; } }
+function expireOtp(showMsg) {
+    stopOtpTimer();
+    try { sessionStorage.removeItem('otp'); sessionStorage.removeItem('otpExpiresAt'); } catch (e) {}
+    var box = document.getElementById('otpBox');
+    var timer = document.getElementById('otpTimer');
+    var note = document.getElementById('otpNote');
+    var copyBtn = document.getElementById('copyOtpBtn');
+    if (timer) timer.textContent = '00:00';
+    if (box) box.classList.add('expired');
+    if (note) note.textContent = 'OTP expired. Tap Get OTP again.';
+    if (copyBtn) copyBtn.disabled = true;
+    if (showMsg) showMessage(document.getElementById('message'), 'OTP expired. Tap Get OTP again.', 'error');
+}
+function startOtpTimer() {
+    stopOtpTimer();
+    var timer = document.getElementById('otpTimer');
+    function tick() {
+        var exp = 0;
+        try { exp = parseInt(sessionStorage.getItem('otpExpiresAt') || '0', 10); } catch (e) {}
+        var left = Math.ceil((exp - Date.now()) / 1000);
+        if (!exp || left <= 0) { expireOtp(true); return; }
+        if (timer) timer.textContent = formatOtpTime(Math.min(left, OTP_SECONDS));
+    }
+    tick();
+    if (otpTimerId === null && sessionStorage.getItem('otp')) otpTimerId = setInterval(tick, 250);
+}
+function otpExpired() {
+    var exp = 0;
+    try { exp = parseInt(sessionStorage.getItem('otpExpiresAt') || '0', 10); } catch (e) {}
+    return !exp || Date.now() >= exp;
+}
 function showLoginForm(prefillEmail) {
     document.getElementById('registerForm').style.display = 'none';
     document.getElementById('loginForm').style.display = 'block';
@@ -44,6 +79,17 @@ document.getElementById('showLogin').addEventListener('click', function (event) 
 document.getElementById('showRegister').addEventListener('click', function (event) {
     event.preventDefault();
     showRegisterForm();
+// Restore OTP box + timer after reload if still valid; clear if expired.
+try {
+    var savedOtp = sessionStorage.getItem('otp');
+    if (savedOtp && !otpExpired()) {
+        document.getElementById('otpCode').innerText = savedOtp;
+        document.getElementById('otpBox').hidden = false;
+        startOtpTimer();
+    } else if (savedOtp) {
+        sessionStorage.removeItem('otp'); sessionStorage.removeItem('otpExpiresAt');
+    }
+} catch (e) {}
 });
 
 // Register
@@ -65,11 +111,13 @@ document.getElementById('registerForm').addEventListener('submit', function (eve
     }
     if (password !== confirmPassword) { showMessage(message, 'Passwords do not match.', 'error'); return; }
     if (!storedOtp) { showMessage(message, 'Tap Get OTP first, then enter the OTP.', 'error'); return; }
+    if (otpExpired()) { expireOtp(false); showMessage(message, 'OTP expired. Tap Get OTP again.', 'error'); return; }
     if (otp !== storedOtp) { showMessage(message, 'Invalid OTP.', 'error'); return; }
 
     accounts[email] = password;
     saveAccounts(accounts);
-    sessionStorage.removeItem('otp');
+    stopOtpTimer();
+    sessionStorage.removeItem('otp'); sessionStorage.removeItem('otpExpiresAt');
     var otpBox = document.getElementById('otpBox');
     if (otpBox) otpBox.hidden = true;
     showLoginForm(email);
@@ -86,11 +134,18 @@ document.getElementById('getOtpBtn').addEventListener('click', function () {
     }
     var otp = generateOtp();
     sessionStorage.setItem('otp', otp);
+    sessionStorage.setItem('otpExpiresAt', String(Date.now() + OTP_SECONDS * 1000));
     var otpBox = document.getElementById('otpBox');
     document.getElementById('otpCode').innerText = otp;
     otpBox.hidden = false;
+    otpBox.classList.remove('expired');
+    var note = document.getElementById('otpNote');
+    if (note) note.textContent = 'Enter this OTP above to register.';
+    var timer = document.getElementById('otpTimer');
+    if (timer) timer.textContent = '00:30';
     var copyBtn = document.getElementById('copyOtpBtn');
-    if (copyBtn) copyBtn.textContent = 'Copy';
+    if (copyBtn) { copyBtn.textContent = 'Copy'; copyBtn.disabled = false; }
+    startOtpTimer();
     showMessage(document.getElementById('message'), 'OTP ready. Enter the OTP shown in the highlighted box.', 'success');
     document.getElementById('otp').focus();
 });
