@@ -62,3 +62,12 @@ button:hover{background:#115e59}.btn-coral{background:#ff6b57}.btn-coral:hover{b
 .preview-scroll{overscroll-behavior:contain}
 .resume-output{width:100%;box-sizing:border-box;overflow-wrap:break-word}
 .ats-resume{overflow:visible}
+
+
+/* Preview scroll fix: frame fits viewport, wheel scrolls preview up/down */
+.frame-preview{display:flex;flex-direction:column;max-height:calc(100dvh - 124px)}
+.preview-scroll{flex:1 1 auto;min-height:0;max-height:none;overflow-y:scroll;overflow-x:hidden;overscroll-behavior:contain;scroll-behavior:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#ff6b57 #ffe4dc}
+.preview-scroll::-webkit-scrollbar{width:12px}
+.preview-scroll::-webkit-scrollbar-track{background:#ffe4dc;border-radius:8px}
+.preview-scroll::-webkit-scrollbar-thumb{background:#ff6b57;border-radius:8px;border:2px solid #ffe4dc}
+@media(max-width:960px){.frame-preview{position:static;max-height:none}.preview-scroll{flex:none;max-height:70dvh;overscroll-behavior:auto}}
