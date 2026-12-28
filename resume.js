@@ -38,3 +38,19 @@ doc.save(((d.name||'resume').replace(/[^\w-]+/g,'-')||'resume')+'.pdf')}
 // Live preview: update as user types (new UI)
 document.addEventListener('input',function(e){if(e.target.id==='job-description')return;generateResume(false)});
 document.addEventListener('change',function(){generateResume(false)});
+
+function loadSampleResume(){const set=(id,v)=>{const e=document.getElementById(id);if(e)e.value=v};
+set('name','Alex Kumar');set('phone','+91 98765 43210');set('email','alex.kumar@example.com');set('address','Bengaluru, India');
+set('github','https://github.com/alexkumar');set('linkedin','https://linkedin.com/in/alexkumar');
+set('summary','Python Full Stack Developer with experience building web applications using Python, JavaScript, HTML, CSS and SQL. Built 3 live web projects deployed on Vercel.');
+set('employment','Python Full Stack Developer Intern - Example Software Solutions\nBuilt web pages and backend features for 5 client projects\nImproved page load time by 30% using optimized SQL queries\nDeveloped a spam email detection model with 97% accuracy');
+set('employment-start','2024-11-01');set('employment-end','2025-05-31');
+educationItems.length=0;educationItems.push({type:'BTech',details:'B.Tech Computer Science, Example Institute of Technology',gpa:'7.49',start:'2025-07-01',end:'2028-05-31'});renderEducation();
+set('education-type','BTech');set('education-details','B.Tech Computer Science, Example Institute of Technology');set('gpa','7.49');set('education-start','2025-07-01');set('education-end','2028-05-31');
+projectItems.length=0;projectItems.push({title:'AI Job Feedback',description:'Built a resume vs job match tool showing missing skills and fix lines for 100+ users\nAdded company interview preparation and PDF report download',duration:'Dec 2026'});projectItems.push({title:'ResumeBuilder',description:'Created an ATS single-column resume builder with live preview\nImplemented clean selectable-text PDF download and keyword check',duration:'Dec 2026'});
+document.getElementById('project-list').innerHTML=projectItems.map(x=>`<div class="project-item"><h4>${esc(x.title)}</h4>${lines(x.description).map(l=>`<p>• ${esc(l)}</p>`).join('')}${x.duration?`<p><strong>Duration:</strong> ${esc(x.duration)}</p>`:''}</div>`).join('');
+set('project-title','');set('project-description','');set('project-duration','');
+document.querySelectorAll('#programming-skills input,#hardware-skills input').forEach(i=>i.checked=false);
+['Python','JavaScript','HTML','CSS','SQL','Git','GitHub','Machine Learning','Pandas','NumPy','Vercel','REST APIs'].forEach(s=>addSkillValue('programming-skills',s));
+set('certifications','Kaggle - Intro to Machine Learning\nKaggle - Intermediate Machine Learning\nHackerRank - Python (Basic)');
+set('template-type','ATS');generateResume(false);}
