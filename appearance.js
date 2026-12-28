@@ -28,7 +28,7 @@
     try { sessionStorage.clear(); } catch (e) {}
     try {
       Object.keys(localStorage).forEach(function (k) {
-        if (k !== KEY && /user|session|auth|login|email|otp/i.test(k)) localStorage.removeItem(k);
+        if (k !== KEY && k !== 'rb-accounts' && /user|session|auth|login|email|otp/i.test(k)) localStorage.removeItem(k);
       });
     } catch (e) {}
     window.location.href = 'index.html';
