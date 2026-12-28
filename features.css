@@ -1,0 +1,24 @@
+/* ResumeBuilder features 1,2,5,6,7,8,9,10 */
+.saved-item{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px;border:1px solid rgba(231,201,138,.7);border-radius:14px;margin:8px 0;background:rgba(255,253,248,.7)}
+.saved-item small{display:block;opacity:.75}.saved-actions{display:flex;gap:6px;flex-wrap:wrap}.saved-actions button{width:auto;padding:8px 11px}
+.feat-row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.feat-row button{width:auto}
+.share-box{display:none;gap:8px;margin-top:10px}.share-box input{flex:1;min-width:0}
+.section-toggle{display:flex;gap:8px;align-items:center;margin:10px 0;font-weight:700}
+.fontcolor{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fontcolor input[type=color]{height:46px;padding:4px}
+.autosave-note{font-size:12.5px;opacity:.75;margin-top:6px}
+.tpl-photo{display:grid;grid-template-columns:32% 68%;margin:-36px;min-height:640px;font-family:Inter,system-ui,sans-serif}
+.tpl-photo-side{background:linear-gradient(180deg,#064e3b,#0f766e);color:#ecfdf5;padding:30px 22px;overflow-wrap:break-word}
+.tpl-photo-side img{width:128px;height:128px;object-fit:cover;border-radius:50%;border:4px solid #e7c98a;display:block;margin:0 auto 16px;background:#fff}
+.tpl-photo-side .photo-placeholder{width:128px;height:128px;border-radius:50%;border:4px solid #e7c98a;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:800;background:rgba(255,255,255,.14)}
+.tpl-photo-side h3{color:#fde68a;text-transform:uppercase;letter-spacing:.08em;font-size:13px;border-bottom:1px solid rgba(253,230,138,.6);padding-bottom:4px}
+.tpl-photo-side ul{padding-left:17px}.tpl-photo-main{padding:32px 30px;min-width:0}.tpl-photo-main h2{margin:0;font-size:29px;color:#064e3b}
+.tpl-photo-main h3,.tpl-fresher h3{color:var(--rb-accent,#0f766e);text-transform:uppercase;letter-spacing:.08em;font-size:14px;border-bottom:2px solid var(--rb-accent,#0f766e);padding-bottom:4px;margin:20px 0 8px}
+.tpl-fresher{font-family:Inter,system-ui,sans-serif}.tpl-fresher-head{background:linear-gradient(120deg,#ecfdf5,#fff7ed);border:1px solid #bbf7d0;border-radius:18px;padding:24px;text-align:center}
+.tpl-fresher h2{margin:0;font-size:30px;color:#064e3b}.tpl-fresher .contact{font-size:13px;color:#475569;word-break:break-word}
+.tpl-fresher .skill-pills{display:flex;flex-wrap:wrap;gap:7px}.tpl-fresher .skill-pills span{background:#ecfdf5;border:1px solid #6ee7b7;color:#065f46;border-radius:999px;padding:5px 11px;font-size:13px;font-weight:700}
+.resume-output{--rb-accent:#0f766e}.resume-output h3{border-color:var(--rb-accent)}
+body.share-view .frame-data{display:none}body.share-view .layout{grid-template-columns:minmax(0,860px);justify-content:center}
+.share-banner{display:none;max-width:860px;margin:16px auto 0;padding:14px 18px;border-radius:16px;background:linear-gradient(120deg,#064e3b,#0f766e);color:#fff;font-weight:700}
+body.share-view .share-banner{display:block}
+@media(max-width:560px){.tpl-photo{margin:-22px;grid-template-columns:38% 62%}.tpl-photo-main{padding:22px 16px}.tpl-photo-side{padding:22px 12px}.tpl-photo-side img,.tpl-photo-side .photo-placeholder{width:86px;height:86px}.fontcolor{grid-template-columns:1fr}.saved-item{align-items:flex-start;flex-direction:column}}
+html[data-theme=dark] .saved-item{background:rgba(6,40,34,.65)}
