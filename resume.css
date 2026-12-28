@@ -199,3 +199,13 @@ button:hover:after{animation:shine .8s ease}
 .tpl-split h3{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:#064e3b;margin:18px 0 7px}
 .tpl-split p,.tpl-split li{font-size:14px}.tpl-split ul{margin:6px 0;padding-left:18px}
 @media(max-width:560px){.tpl-elegant{margin:-22px}.tpl-elegant-main{padding:24px 16px}.tpl-elegant-side{padding:24px 13px}.tpl-exec-bar{margin:-22px -22px 20px}.tpl-split-head{flex-direction:column}.tpl-split-contact{max-width:100%}.tpl-split-cols{grid-template-columns:1fr;gap:4px}.tpl-skills2{columns:1}}
+
+/* Matte premium: no shine/glare animation */
+button:after{content:none!important;animation:none!important}
+button:hover:after{animation:none!important}
+button{background:linear-gradient(160deg,#0b6b4f,#064e3b);box-shadow:0 12px 28px rgba(6,78,59,.24)}
+button:hover{background:linear-gradient(160deg,#0d7a59,#07503d);transform:translateY(-1px);box-shadow:0 16px 34px rgba(6,78,59,.28)}
+.btn-coral{background:linear-gradient(160deg,#ff7a66,#f0563f);box-shadow:0 12px 28px rgba(240,86,63,.28)}
+.btn-coral:hover{background:linear-gradient(160deg,#ff8471,#e84e37)}
+.btn-ghost{background:#fffdf6;box-shadow:0 8px 20px rgba(146,64,14,.1)}
+.tpl-card{box-shadow:0 12px 28px rgba(4,56,42,.09)}

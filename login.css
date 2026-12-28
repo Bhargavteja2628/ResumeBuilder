@@ -64,3 +64,10 @@ button:hover:after{animation:shine .8s ease}
 #getOtpBtn{background:rgba(255,255,255,.85);color:var(--emerald);border:1.5px solid var(--champ);box-shadow:0 10px 24px rgba(231,201,138,.35)}
 @media(max-width:820px){.hero h1{font-size:38px}.stats div{min-width:72px;padding:11px}.form-container{border-radius:26px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Matte premium: no shine/glare animation */
+button:after{content:none!important;animation:none!important}
+button:hover:after{animation:none!important}
+button{background:linear-gradient(160deg,#0b6b4f,#064e3b);box-shadow:0 12px 28px rgba(6,78,59,.26)}
+button:hover{background:linear-gradient(160deg,#0d7a59,#07503d);transform:translateY(-1px);box-shadow:0 16px 34px rgba(6,78,59,.3)}
+#getOtpBtn{background:#fffdf6;box-shadow:0 8px 20px rgba(146,64,14,.12)}
