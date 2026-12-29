@@ -48,8 +48,8 @@ html[data-theme="dark"] .import-status{color:#5eead4}
 html[data-theme="dark"] .btn-clear{background:rgba(80,7,36,.55)!important;color:#fda4af!important;border-color:#fb7185!important}
 html[data-theme="dark"] .clear-box{background:rgba(80,7,36,.65);border-color:#fb7185;color:#ffe4e6}
 
-/* ===== 60-30-10: neutral panels, amber only actions/active ===== */
-.saved-item{background:#fffdf8;border:1px solid #e3ddd2}
-.import-box{background:#faf6ee;border:1px solid #e3ddd2}
-html[data-theme="dark"] .saved-item{background:#2a2a2e;border-color:#3a3a3e}
-html[data-theme="dark"] .import-box{background:#222225;border-color:#3a3a3e}
+/* ===== 60-30-10: emerald panels, coral only actions/active ===== */
+.saved-item{background:#fffdf6;border:1px solid #eadfc6}
+.import-box{background:#fffaf2;border:1px solid #eadfc6}
+html[data-theme="dark"] .saved-item{background:#0b3329;border-color:#1d4a3a}
+html[data-theme="dark"] .import-box{background:#07231c;border-color:#1d4a3a}
