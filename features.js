@@ -55,16 +55,15 @@ window.duplicateSaved=i=>{const a=getSaved();const c=JSON.parse(JSON.stringify(a
 window.deleteSaved=i=>{if(!confirm('Delete this saved resume?'))return;const a=getSaved();a.splice(i,1);setSaved(a)};
 window.newResume=function(){if(!confirm('Start a new blank resume? Auto-save will be cleared.'))return;localStorage.removeItem(autoKey());location.reload()};
 
-/* Clear all data: inline confirm + undo, no alert. Keeps saved resumes/accounts/appearance. */
+/* Clear all data: inline confirm, no alert. Keeps saved resumes/accounts/appearance. */
 const origSkillValues={};['programming-skills','hardware-skills'].forEach(id=>{const el=$(id);origSkillValues[id]=el?[...el.querySelectorAll('input')].map(i=>i.value):[]});
-let clearBackup=null,clearConfirmTimer=null;
+let clearConfirmTimer=null;
 function showClearBox(msg,mode){const box=$('clear-box');if(!box)return;box.hidden=false;$('clear-msg').textContent=msg;
-$('clear-yes').hidden=mode!=='confirm';$('clear-cancel').hidden=mode!=='confirm';$('clear-undo').hidden=mode!=='done'}
+$('clear-yes').hidden=mode!=='confirm';$('clear-cancel').hidden=mode!=='confirm'}
 window.askClearData=function(){showClearBox('Clear all data? Form, preview and auto-save will reset. Saved resumes and account stay.','confirm');
 clearTimeout(clearConfirmTimer);clearConfirmTimer=setTimeout(()=>{const b=$('clear-box');if(b)b.hidden=true},8000);const y=$('clear-yes');if(y)y.focus()};
 window.cancelClearData=function(){clearTimeout(clearConfirmTimer);const b=$('clear-box');if(b)b.hidden=true};
 window.confirmClearData=function(){clearTimeout(clearConfirmTimer);
-clearBackup={data:snapshot(),shareLink:$('share-link')?$('share-link').value:''};
 suppressAutosave=true;clearTimeout(autoTimer);
 try{localStorage.removeItem(autoKey())}catch(e){}
 document.querySelectorAll('.frame-data input,.frame-data textarea,.frame-data select').forEach(el=>{
@@ -89,11 +88,6 @@ const n=$('autosave-note');if(n)n.textContent='Data cleared. Auto-save is on.';
 showClearBox('All data cleared. Saved resumes and account are safe.','done');
 setTimeout(()=>{suppressAutosave=false},600);
 const nameEl=$('name');if(nameEl)nameEl.focus()};
-window.undoClearData=function(){if(!clearBackup)return;suppressAutosave=false;
-restore(clearBackup.data);
-if(clearBackup.shareLink&&$('share-link')){$('share-link').value=clearBackup.shareLink;const sb=$('share-box');if(sb)sb.style.display='flex'}
-clearBackup=null;const b=$('clear-box');if(b)b.hidden=true;
-const n=$('autosave-note');if(n)n.textContent='Clear undone. Your data is back.'};
 /* 5 share */
 function b64e(s){return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function b64d(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return decodeURIComponent(escape(atob(s)))}
