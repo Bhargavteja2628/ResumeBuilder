@@ -296,3 +296,73 @@ html[data-theme="dark"] .appearance-switch button:hover{background:rgba(255,255,
 html[data-theme="dark"] .topbar{background:linear-gradient(180deg,rgba(16,58,47,.18),rgba(4,24,19,.14));border-bottom:1px solid rgba(167,243,208,.16);box-shadow:0 8px 24px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.1)}
 html[data-theme="dark"] .appearance-switch,html[data-theme="dark"] .btn-signout{background:rgba(255,255,255,.05);-webkit-backdrop-filter:blur(7px) saturate(140%);backdrop-filter:blur(7px) saturate(140%)}
 html[data-theme="dark"] .appearance-switch button:hover{background:rgba(255,255,255,.1)}
+
+/* ===== 60-30-10 color rule: 60 ivory / 30 charcoal / 10 amber-coral actions ===== */
+:root{--ivory:#faf6ee;--ivory2:#fffdf8;--charcoal:#262626;--charcoal2:#3a3a3a;--muted:#6b6660;--line:#e3ddd2;--amber:#f59e0b;--coral:#ff6b57}
+body{background:var(--ivory);color:var(--charcoal)}
+.topbar{background:rgba(250,246,238,.72);border-bottom:1px solid var(--line);box-shadow:0 8px 24px rgba(38,38,38,.06)}
+.logo{color:var(--charcoal)}.logo span{background:none;-webkit-text-fill-color:var(--coral);color:var(--coral)}
+.appearance-label{color:var(--muted)}
+.appearance-switch{background:rgba(255,253,248,.7);border:1px solid var(--line)}
+.appearance-switch button{color:var(--charcoal2);background:transparent;box-shadow:none}
+.appearance-switch button.selected{background:var(--charcoal);color:var(--ivory)}
+.btn-signout{background:transparent;color:var(--charcoal);border:1px solid #cfc8ba;box-shadow:none}
+.btn-signout:hover{background:var(--ivory2)}
+.hero h1,.frame-head h2,.card h2{color:var(--charcoal)}
+.hero p,.frame-head p,.verbs,.stats span{color:var(--muted)}
+.hero-badge,.badge{background:var(--charcoal);color:var(--ivory);border-color:var(--charcoal);box-shadow:none}
+.stats div,.chip{background:var(--ivory2);border:1px solid var(--line);box-shadow:0 10px 24px rgba(38,38,38,.06)}
+.stats b{color:var(--charcoal)}
+.frame-data,.frame-preview{background:var(--ivory);border:1.5px solid #d8d1c4;box-shadow:0 18px 44px rgba(38,38,38,.08)}
+.frame-head{border-bottom:1px solid var(--line)}
+.frame-icon,.frame-head-preview .frame-icon{background:var(--charcoal);color:var(--ivory)}
+.card{background:var(--ivory2);border:1px solid var(--line);box-shadow:0 10px 28px rgba(38,38,38,.06)}
+.step{background:var(--charcoal);color:var(--ivory)}
+input,textarea,select{background:#fff;border:1.5px solid #d8d1c4;color:var(--charcoal)}
+input:focus,textarea:focus,select:focus{border-color:var(--amber);box-shadow:0 0 0 4px rgba(245,158,11,.18)}
+button{background:linear-gradient(135deg,var(--amber),var(--coral));color:#fff;box-shadow:0 10px 24px rgba(255,107,87,.28)}
+button:hover{background:linear-gradient(135deg,#d97706,#f0563f);box-shadow:0 14px 30px rgba(255,107,87,.34)}
+.btn-ghost{background:transparent;color:var(--charcoal);border:1.5px solid #cfc8ba;box-shadow:none}
+.btn-ghost:hover{background:var(--ivory2)}
+.helper{background:var(--ivory);border:1px solid var(--line)}
+.helper h3{color:var(--charcoal)}
+.skills-list label{background:#fff;border:1px solid var(--line);color:var(--charcoal2)}
+.skills-list input{accent-color:var(--amber)}
+.keyword-chip{background:var(--charcoal);color:var(--ivory)}
+.keyword-chip button{background:var(--coral)}
+.project-item,.education-list div{background:var(--ivory);border:1px solid var(--line)}
+.tpl-card{background:var(--ivory2);border:1.5px solid var(--line);color:var(--charcoal)}
+.tpl-card:hover{background:#fff;border-color:#cfc8ba}
+.tpl-card.selected{border-color:var(--amber);box-shadow:0 0 0 3px rgba(245,158,11,.22);background:#fffaf0}
+.tpl-card small{color:var(--muted)}
+.preview-scroll{scrollbar-color:#cfc8ba var(--ivory)}
+.preview-scroll::-webkit-scrollbar-track{background:var(--ivory)}
+.preview-scroll::-webkit-scrollbar-thumb{background:#cfc8ba;border-color:var(--ivory)}
+.live-dot{color:var(--muted)}
+/* Dark: 60 charcoal / 30 panels / 10 amber */
+html[data-theme="dark"] body{background:#1c1c1e;color:#f3eee4}
+html[data-theme="dark"] .topbar{background:rgba(28,28,30,.72);border-bottom:1px solid #3a3a3e;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+html[data-theme="dark"] .logo{color:#f3eee4}
+html[data-theme="dark"] .appearance-switch{background:rgba(255,255,255,.06);border-color:#3a3a3e}
+html[data-theme="dark"] .appearance-switch button{color:#d8d2c6}
+html[data-theme="dark"] .appearance-switch button.selected{background:var(--amber);color:#262626}
+html[data-theme="dark"] .btn-signout{color:#f3eee4;border-color:#4a4a4e;background:transparent}
+html[data-theme="dark"] .hero h1,html[data-theme="dark"] .frame-head h2,html[data-theme="dark"] .card h2{color:#f3eee4}
+html[data-theme="dark"] .hero p,html[data-theme="dark"] .frame-head p,html[data-theme="dark"] .verbs,html[data-theme="dark"] .stats span{color:#a8a29a}
+html[data-theme="dark"] .stats div,html[data-theme="dark"] .chip{background:#2a2a2e;border-color:#3a3a3e;color:#f3eee4}
+html[data-theme="dark"] .stats b{color:#f3eee4}
+html[data-theme="dark"] .frame-data,html[data-theme="dark"] .frame-preview{background:#222225;border-color:#3a3a3e;box-shadow:0 18px 44px rgba(0,0,0,.35)}
+html[data-theme="dark"] .frame-head{border-bottom-color:#3a3a3e}
+html[data-theme="dark"] .card{background:#2a2a2e;border-color:#3a3a3e;box-shadow:0 10px 28px rgba(0,0,0,.3)}
+html[data-theme="dark"] .step{background:#f3eee4;color:#262626}
+html[data-theme="dark"] input,html[data-theme="dark"] textarea,html[data-theme="dark"] select{background:#1c1c1e;border-color:#4a4a4e;color:#f3eee4}
+html[data-theme="dark"] .helper{background:#222225;border-color:#3a3a3e}
+html[data-theme="dark"] .helper h3{color:#f3eee4}
+html[data-theme="dark"] .skills-list label{background:#222225;border-color:#3a3a3e;color:#e8e2d6}
+html[data-theme="dark"] .project-item,html[data-theme="dark"] .education-list div{background:#222225;border-color:#3a3a3e}
+html[data-theme="dark"] .tpl-card{background:#2a2a2e;border-color:#3a3a3e;color:#f3eee4}
+html[data-theme="dark"] .tpl-card:hover{background:#323237}
+html[data-theme="dark"] .tpl-card.selected{border-color:var(--amber);background:#33302a}
+html[data-theme="dark"] .tpl-card small{color:#a8a29a}
+html[data-theme="dark"] .btn-ghost{color:#f3eee4;border-color:#4a4a4e}
+html[data-theme="dark"] .btn-ghost:hover{background:#2a2a2e}
