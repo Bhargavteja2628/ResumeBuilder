@@ -9,8 +9,7 @@
 <div class="share-banner">Shared resume — view only</div><main class="layout">
 <section class="frame frame-data" aria-label="Enter your data">
 <div class="frame-head frame-head-data"><span class="frame-icon">✎</span><div><h2>Enter your data</h2><p>Fill your details in this frame</p></div></div>
-<div class="hero"><div class="hero-badge">✦ Premium Resume Studio</div><h1>Build your resume</h1><p>Fill the sections on the left. Your resume updates live on the right — pick from 10 different layouts — ATS single-column by default.</p><button type="button" class="btn-coral" onclick="loadSampleResume()">Load sample resume</button>
-<div class="feat-row"><button type="button" onclick="saveResume()">Save resume</button><button type="button" class="btn-ghost" onclick="shareResume()">Copy share link</button><button type="button" class="btn-ghost" onclick="newResume()">New resume</button><button type="button" class="btn-clear" id="clear-btn" onclick="askClearData()">Clear</button></div>
+<div class="hero"><div class="hero-badge">✦ Premium Resume Studio</div><h1>Build your resume</h1><p>Fill the sections on the left. Your resume updates live on the right — pick from 10 different layouts — ATS single-column by default.</p><div class="feat-row"><button type="button" onclick="saveResume()">Save resume</button><button type="button" class="btn-ghost" onclick="shareResume()">Copy share link</button><button type="button" class="btn-ghost" onclick="newResume()">New resume</button><button type="button" class="btn-clear" id="clear-btn" onclick="askClearData()">Clear</button></div>
 <div class="clear-box" id="clear-box" hidden role="alert"><p id="clear-msg">Clear all data? Form, preview and auto-save will reset. Saved resumes and account stay.</p><div class="feat-row"><button type="button" class="btn-clear-yes" id="clear-yes" onclick="confirmClearData()">Yes, clear</button><button type="button" class="btn-ghost" id="clear-cancel" onclick="cancelClearData()">Cancel</button></div></div>
 <div class="share-box" id="share-box"><input id="share-link" readonly aria-label="Share link"><button type="button" onclick="copyShare()">Copy</button></div>
 <p class="autosave-note" id="autosave-note">Auto-save is on. Refresh will restore your data.</p><div class="stats"><div><b>10</b><span>Layouts</span></div><div><b>Live</b><span>Preview</span></div><div><b>ATS</b><span>Keywords</span></div><div><b>PDF</b><span>Clean text</span></div></div></div>
@@ -89,7 +88,6 @@
 <div class="card"><h2><span class="step">6</span> Job keyword check</h2>
 <p>Paste a job description. We show keywords missing in your resume — add only skills you truly know. No score, just the missing list.</p>
 <textarea id="job-description" rows="6" placeholder="Paste job description here..."></textarea>
-<button type="button" class="btn-ghost" onclick="loadSampleJD()">Load sample job description</button>
 <button type="button" onclick="checkKeywords()">Find missing keywords</button>
 <div id="missing-keywords"></div></div>
 

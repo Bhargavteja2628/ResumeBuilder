@@ -100,8 +100,8 @@ document.addEventListener('change',e=>{if(e.target.id==='photo'&&e.target.files[
 /* PDF custom when needed */
 function hexRgb(h){const n=parseInt((h||'#0f766e').slice(1),16);return[(n>>16)&255,(n>>8)&255,n&255]}
 function resumeIsEmpty(d){return !(d.name||d.email||d.phone||d.summary||d.employment||(d.skills&&d.skills.length)||(d.education&&d.education.length)||(d.projects&&d.projects.length)||(d.certifications&&d.certifications.length)||(d.languages&&d.languages.length)||(d.achievements&&d.achievements.length)||(d.links&&d.links.length))}
-function warnEmptyResume(){const n=$('autosave-note');if(n)n.textContent='Please fill your details or tap Load sample resume first, then download.';
-alert('Your resume is empty. Please fill your details or tap Load sample resume first, then download.');
+function warnEmptyResume(){const n=$('autosave-note');if(n)n.textContent='Please fill your details first, then download.';
+alert('Your resume is empty. Please fill your details first, then download.');
 window.scrollTo({top:0,behavior:'smooth'});const e=$('name');if(e)setTimeout(()=>e.focus(),350)}
 window.downloadResume=function(){const d=window.collect();if(resumeIsEmpty(d)){warnEmptyResume();return}const needs=d.template==='Photo'||d.template==='Fresher'||extraSections(d)||(d.accent&&d.accent.toLowerCase()!=='#0f766e')||(d.font&&d.font!=='Template default');
 if(!needs){origDownload();return}

@@ -26,7 +26,6 @@ function improveLine(b){const first=b.split(/\s+/)[0].replace(/[^A-Za-z]/g,'');i
 function improveBullets(){['employment','project-description'].forEach(id=>{const e=document.getElementById(id);if(e&&e.value.trim())e.value=lines(e.value).map(improveLine).join('\n')});checkBullets()}
 function section(title,inner){return inner?`<h3>${title}</h3>${inner}`:''}
 function selectTemplate(t){const e=document.getElementById('template-type');if(e)e.value=t;document.querySelectorAll('.tpl-card').forEach(c=>{const on=c.dataset.template===t;c.classList.toggle('selected',on);c.setAttribute('aria-checked',on?'true':'false')});generateResume(false)}
-function loadSampleJD(){const e=document.getElementById('job-description');if(!e)return;e.value='Python Full Stack Developer / AI Intern\n\nWe are looking for a Python Full Stack Developer Intern with strong skills in Python, JavaScript, HTML, CSS and SQL. You will build web applications using REST API, Git and GitHub, and deploy projects on Vercel.\n\nRequired skills: Python, JavaScript, HTML, CSS, SQL, MySQL, REST API, Git, GitHub, Vercel, Machine Learning, Pandas, NumPy, scikit-learn, Data Analysis, Docker, AWS, Communication, Problem Solving, Data Structures, Algorithms.\n\nGood to have: React, Node.js, MongoDB, Supabase, Testing, Agile.';e.focus()}
 function generateResume(scroll){const d=collect();lastResume=d;
 const contactParts=[d.phone,d.email,d.address,d.linkedin,d.github].filter(Boolean);
 const contact=contactParts.map(esc).join(' | ');
@@ -65,7 +64,7 @@ const _sc=document.querySelector('.preview-scroll');const _st=_sc?_sc.scrollTop:
 document.getElementById('resume-output').innerHTML=html;
 const db=document.getElementById('download-btn');if(db)db.style.display='';if(_sc)_sc.scrollTop=_st}
 function downloadResume(){generateResume(false);const d=lastResume;
-if(!(d.name||d.email||d.phone||d.summary||d.employment||d.skills.length||d.education.length||d.projects.length||d.certifications.length)){alert('Your resume is empty. Please fill your details or tap Load sample resume first, then download.');window.scrollTo({top:0,behavior:'smooth'});return}const JsPDF=(window.jspdf&&window.jspdf.jsPDF);if(!JsPDF){alert('PDF library loading. Please try again in a few seconds.');return}
+if(!(d.name||d.email||d.phone||d.summary||d.employment||d.skills.length||d.education.length||d.projects.length||d.certifications.length)){alert('Your resume is empty. Please fill your details first, then download.');window.scrollTo({top:0,behavior:'smooth'});return}const JsPDF=(window.jspdf&&window.jspdf.jsPDF);if(!JsPDF){alert('PDF library loading. Please try again in a few seconds.');return}
 const doc=new JsPDF({unit:'pt',format:'a4'});const W=595,H=842;
 const contactParts=[d.phone,d.email,d.address,d.linkedin,d.github].filter(Boolean);
 // Column writer: selectable text, own x/width/cursor, page-break aware
@@ -163,19 +162,3 @@ doc.save(((d.name||'resume').replace(/[^\w-]+/g,'-')||'resume')+'.pdf')}
 // Live preview: update as user types (new UI)
 document.addEventListener('input',function(e){if(e.target.id==='job-description')return;generateResume(false)});
 document.addEventListener('change',function(){generateResume(false)});
-
-function loadSampleResume(){const set=(id,v)=>{const e=document.getElementById(id);if(e)e.value=v};
-set('name','Alex Kumar');set('phone','+91 98765 43210');set('email','alex.kumar@example.com');set('address','Bengaluru, India');
-set('github','https://github.com/alexkumar');set('linkedin','https://linkedin.com/in/alexkumar');
-set('summary','Python Full Stack Developer with experience building web applications using Python, JavaScript, HTML, CSS and SQL. Built 3 live web projects deployed on Vercel.');
-set('employment','Python Full Stack Developer Intern - Example Software Solutions\nBuilt web pages and backend features for 5 client projects\nImproved page load time by 30% using optimized SQL queries\nDeveloped a spam email detection model with 97% accuracy');
-set('employment-start','2024-11-01');set('employment-end','2025-05-31');
-educationItems.length=0;educationItems.push({type:'BTech',details:'B.Tech Computer Science, Example Institute of Technology',gpa:'7.49',start:'2025-07-01',end:'2028-05-31'});renderEducation();
-set('education-type','BTech');set('education-details','B.Tech Computer Science, Example Institute of Technology');set('gpa','7.49');set('education-start','2025-07-01');set('education-end','2028-05-31');
-projectItems.length=0;projectItems.push({title:'AI Job Feedback',description:'Built a resume vs job match tool showing missing skills and fix lines for 100+ users\nAdded company interview preparation and PDF report download',duration:'Dec 2026'});projectItems.push({title:'ResumeBuilder',description:'Created an ATS single-column resume builder with live preview\nImplemented clean selectable-text PDF download and keyword check',duration:'Dec 2026'});
-document.getElementById('project-list').innerHTML=projectItems.map(x=>`<div class="project-item"><h4>${esc(x.title)}</h4>${lines(x.description).map(l=>`<p>• ${esc(l)}</p>`).join('')}${x.duration?`<p><strong>Duration:</strong> ${esc(x.duration)}</p>`:''}</div>`).join('');
-set('project-title','');set('project-description','');set('project-duration','');
-document.querySelectorAll('#programming-skills input,#hardware-skills input').forEach(i=>i.checked=false);
-['Python','JavaScript','HTML','CSS','SQL','Git','GitHub','Machine Learning','Pandas','NumPy','Vercel','REST APIs'].forEach(s=>addSkillValue('programming-skills',s));
-set('certifications','Kaggle - Intro to Machine Learning\nKaggle - Intermediate Machine Learning\nHackerRank - Python (Basic)');
-selectTemplate('ATS');}
