@@ -61,20 +61,6 @@ signed-in email across devices. localStorage remains the offline fallback;
 passwords are never synced. Until configured, the site works exactly as
 before, local-only. Security note is in `SUPABASE-SETUP.sql`.
 
-## 💳 Payments (Razorpay Pro ₹99) — setup pending
-
-The "Go Pro ₹99" button is live in the UI. To accept payments:
-
-1. Razorpay Dashboard → Settings → API Keys: paste the **Key ID**
-   (`rzp_...`) into `razorpay-config.js`, commit and push
-2. Add a small backend (e.g. Vercel serverless functions) that creates a
-   Razorpay Order with the Key **Secret** (server-only), verifies
-   `razorpay_signature` after checkout, and/or handles the
-   `payment.captured` webhook — only then unlock Pro for that user
-
-Until step 1 the button shows "Payment setup pending" and charges nothing.
-The client handler alone never unlocks Pro.
-
 ## 📊 Analytics & SEO
 
 Vercel Web Analytics script (`/_vercel/insights/script.js`) is on both
