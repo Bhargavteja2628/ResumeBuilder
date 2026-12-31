@@ -5,5 +5,5 @@
 // The anon key is safe to ship in client code ONLY with Row Level Security on
 // (the SQL file enables it). NEVER put the service_role key here.
 // While these are empty, ResumeBuilder works exactly as before (localStorage only).
-window.RB_SUPABASE_URL = "";       // e.g. "https://abcdefgh.supabase.co"
-window.RB_SUPABASE_ANON_KEY = "";  // anon public key (starts with "eyJ...")
+window.RB_SUPABASE_URL = "https://tjxksjjcmtopavtnqoye.supabase.co";
+window.RB_SUPABASE_ANON_KEY = "sb_publishable_981jMp48V4mu5Z_An3sDhg_N-Yz4O95";
